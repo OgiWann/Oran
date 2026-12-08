@@ -51,7 +51,6 @@ section{display:none}section.secili{display:block}
 .ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .araclar{display:flex;gap:8px;align-items:center;position:relative}
 .araclar input,.ekle input{font:14px "Segoe UI",system-ui,sans-serif;border:0;border-radius:20px;padding:8px 14px;width:240px;max-width:52vw}
-#karsibtn{font:600 14px "Segoe UI",system-ui,sans-serif;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;background:#fff;color:#0f3d2e;white-space:nowrap}
 .sonuc{position:absolute;top:42px;right:0;width:min(560px,94vw);max-height:65vh;overflow:auto;background:#fff;color:#16241d;border-radius:12px;box-shadow:0 8px 30px #0005;z-index:20;display:none}
 .sonuc div{padding:8px 12px;border-bottom:1px solid #e3e9e5;cursor:pointer}.sonuc div:hover{background:#eef2f0}
 .sonuc small{display:block;color:#66756d}
@@ -74,15 +73,15 @@ section{display:none}section.secili{display:block}
 #ptablo tbody th{position:sticky;left:0;z-index:1;background:#eef2f0;text-align:left;width:150px;min-width:150px;max-width:150px;font-size:11px;color:#0f3d2e}
 #ptablo tr.kat th,#ptablo tr.kat td{background:#1b6b4a;color:#fff;text-transform:uppercase;font-size:11px;padding:4px;text-align:left}
 .mt td{font-size:13px}
+.suz{align-items:center}.suz label{font-size:13px;cursor:pointer;white-space:nowrap}
 @media(max-width:720px){.mt tr{padding:6px 0}#ptablo tbody th{width:96px;min-width:96px;max-width:96px}}
 </style></head><body>
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">08.12.2026 · Güncelleme 20:51 · 80 maç</div>
+<div class="alt">08.12.2026 · Güncelleme 20:52 · 80 maç</div>
 </div>
-<div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off">
-<button type="button" id="karsibtn">⇄ Karşılaştır</button><div class="sonuc" id="arasonuc"></div></div>
+<div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
 <nav><button type="button" data-s="maclar">Maçlar</button><button type="button" data-s="hipotezler">Hipotezler</button><button type="button" data-s="ligler">Ligler</button><button type="button" data-s="karsi">Karşılaştır</button></nav>
 </header>
@@ -279,10 +278,9 @@ section{display:none}section.secili{display:block}
     girdi.oninput=ara;girdi.onfocus=ara;
     document.addEventListener("click",function(e){if(!girdi.parentNode.contains(e.target))kutu.style.display="none"});
   }
-  function say(){$("karsibtn").textContent="⇄ Karşılaştır"+(secili.length?" ("+secili.length+")":"")}
   function ekle(k){
     if(secili.indexOf(k)<0){secili.push(k);while(secili.length>3)secili.shift()}
-    yaz("oran_karsi",JSON.stringify(secili));say();ac();
+    yaz("oran_karsi",JSON.stringify(secili));ac();
   }
   function ac(){document.querySelector('nav button[data-s="karsi"]').click();window.scrollTo(0,0)}
   window.karsiCiz=function(){ciz()};
@@ -318,7 +316,7 @@ section{display:none}section.secili{display:block}
     ml.forEach(function(m){
       tr.appendChild(el("th",null,"ara"));
       var th=el("th",m[3]);th.colSpan=N;th.appendChild(el("small",kisa(m[0])+" "+m[1]+" · "+m[2]+" · "+durumu(m)));
-      var b=el("button","× çıkar");b.type="button";b.onclick=function(e){e.stopPropagation();secili=secili.filter(function(k){return k!==kimlik(m)});yaz("oran_karsi",JSON.stringify(secili));say();ciz()};
+      var b=el("button","× çıkar");b.type="button";b.onclick=function(e){e.stopPropagation();secili=secili.filter(function(k){return k!==kimlik(m)});yaz("oran_karsi",JSON.stringify(secili));ciz()};
       th.appendChild(b);tr.appendChild(th)});
     bas.appendChild(tr);t.appendChild(bas);
     var govde=el("tbody"),onceki=-1,sadeceYakin=$("yakin").checked&&ml.length>1;
@@ -372,16 +370,32 @@ section{display:none}section.secili{display:block}
     var ml=d.mac.filter(function(m){return m[6]===av&&m[7].length});
     var gunler=[];ml.forEach(function(m){if(gunler.indexOf(m[0])<0)gunler.push(m[0])});
     if(!gunler.length){k.appendChild(el("p","Maç yok.","not"));return}
-    var gun=gunler.indexOf(oku("oran_gun"))>=0?oku("oran_gun"):gunler[gunler.length-1];
+    var kayit=oku("oran_gun"),gun=kayit==="tum"||gunler.indexOf(kayit)>=0?kayit:gunler[gunler.length-1];
+    function yenile(){k.innerHTML="";gunluk(d,k,av)}
+    function dugme(kutu,yazi,acik,tikla){var b=el("button",yazi,acik?"secili":"");b.type="button";b.onclick=tikla;kutu.appendChild(b)}
     var gs=$("gunsec");gs.innerHTML="";
-    gunler.forEach(function(g){var b=el("button",kisa(g),g===gun?"secili":"");b.type="button";
-      b.onclick=function(){yaz("oran_gun",g);k.innerHTML="";gunluk(d,k,av)};gs.appendChild(b)});
-    var liste=ml.filter(function(m){return m[0]===gun});
-    k.appendChild(el("p",liste.length+" maç hipoteze uyuyor. Maça tıklarsan oranları açılır.","not"));
-    var t=tabloKur(["Saat","Lig","Maç","İY","MS","Hipotezler"]);
+    gunler.concat("tum").forEach(function(g){dugme(gs,g==="tum"?"Tüm günler":kisa(g),g===gun,function(){yaz("oran_gun",g);yenile()})});
+    var sec=(oku("oran_hipsuz")||"").split(",").filter(function(h){return SIRA.indexOf(h)>=0});
+    var tutan=oku("oran_tutan")==="1";
+    var sz=el("div",null,"secim suz");
+    dugme(sz,"Hepsi",!sec.length,function(){yaz("oran_hipsuz","");yenile()});
+    SIRA.forEach(function(h){var acik=sec.indexOf(h)>=0;dugme(sz,h,acik,function(){
+      yaz("oran_hipsuz",(acik?sec.filter(function(x){return x!==h}):sec.concat(h)).join(","));yenile()})});
+    var et=el("label"),kt=el("input");kt.type="checkbox";kt.id="tutan";kt.checked=tutan;
+    kt.onchange=function(){yaz("oran_tutan",kt.checked?"1":"");yenile()};
+    et.appendChild(kt);et.appendChild(document.createTextNode(" Sadece tutanlar"));sz.appendChild(et);
+    k.appendChild(sz);
+    /* birden fazla hipotez seçiliyse maçta hepsi birden olmalı */
+    var liste=ml.filter(function(m){
+      if(gun!=="tum"&&m[0]!==gun)return false;
+      if(!sec.length)return !tutan||m[7].some(function(x){return x.slice(-1)==="+"});
+      return sec.every(function(h){return m[7].some(function(x){return x.slice(0,-1)===h&&(!tutan||x.slice(-1)==="+")})})});
+    if(gun==="tum")liste.reverse();
+    k.appendChild(el("p",liste.length+" maç"+(sec.length?" ("+sec.join(" + ")+(sec.length>1?" birlikte":"")+")":"")+(tutan?", tutan":"")+". Maça tıklarsan oranları açılır.","not"));
+    var t=tabloKur([gun==="tum"?"Tarih":"Saat","Lig","Maç","İY","MS","Hipotezler"]);
     liste.forEach(function(m){
       var r=el("tr");r.style.cursor="pointer";
-      r.appendChild(el("td",m[1]));r.appendChild(el("td",m[2],"lig"));r.appendChild(el("td",m[3],"mac"));
+      r.appendChild(el("td",gun==="tum"?kisa(m[0])+" "+m[1]:m[1]));r.appendChild(el("td",m[2],"lig"));r.appendChild(el("td",m[3],"mac"));
       var a=el("td",m[4],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
       var b=el("td",m[5],"skor");b.setAttribute("data-b","MS");r.appendChild(b);
       var c=el("td");m[7].forEach(function(x){c.appendChild(cip(x))});r.appendChild(c);
@@ -403,11 +417,28 @@ section{display:none}section.secili{display:block}
       t[1].appendChild(r)});
     k.appendChild(t[0]);
   }
+  function bitenKur(){
+    var kart=document.querySelector("#maclar .kart");if(!kart)return;
+    var kutu=el("div",null,"secim"),b=el("button");b.type="button";b.id="bitenbtn";kutu.appendChild(b);
+    kart.parentNode.insertBefore(kutu,kart);
+    function uygula(){
+      var gizle=oku("oran_bitgizle")==="1",baslik=null,gorunen=0,n=0;
+      Array.prototype.forEach.call(kart.querySelectorAll("tbody tr"),function(r){
+        if(r.className==="saat"){baslik=r;r.style.display=gizle?"none":"";return}
+        var bitti=!!r.querySelector(".d.bitti");if(bitti)n++;
+        r.style.display=gizle&&bitti?"none":"";
+        if(!(gizle&&bitti)){gorunen++;if(baslik)baslik.style.display=""}});
+      b.textContent=gizle?"Biten maçları göster ("+n+")":"Biten maçları gizle ("+n+")";
+      b.className=gizle?"secili":"";
+    }
+    b.onclick=function(){yaz("oran_bitgizle",oku("oran_bitgizle")==="1"?"":"1");uygula()};
+    uygula();
+  }
+  bitenKur();
   aramaKur($("ara"),$("arasonuc"),true);aramaKur($("ekle"),$("eklesonuc"),false);
   secili=secili.slice(-3);
-  $("karsibtn").onclick=ac;
   $("yakin").onchange=ciz;
-  say();
+  
   var kayitli=oku("oran_hipalt");
   altSec(SEKMELER.some(function(x){return x[0]===kayitli})?kayitli:"ana");
 })();
