@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- goruntuleyici surum 1 -->
+<!-- goruntuleyici surum 2 -->
 <title>Günün maçları</title>
 <style>html,body{margin:0;height:100%;font:14px Segoe UI,Arial,sans-serif}
 #d{position:fixed;right:8px;bottom:6px;color:#888;font-size:12px;background:#fff8;padding:2px 6px;border-radius:4px}
@@ -14,7 +14,8 @@ function cek(){
     if(!r.ok) throw new Error(r.status); return r.text();
   }).then(function(t){
     t=t.replace(/<meta http-equiv="refresh"[^>]*>/i,"");
-    if(t!==son){son=t;var f=document.getElementById("f");var y=f.contentWindow?f.contentWindow.scrollY:0;
+    var okuyor=false;try{okuyor=document.getElementById("f").contentWindow.OKUYOR===true}catch(e){}
+    if(t!==son&&!okuyor){son=t;var f=document.getElementById("f");var y=f.contentWindow?f.contentWindow.scrollY:0;
       f.srcdoc=t;f.onload=function(){try{f.contentWindow.scrollTo(0,y)}catch(e){}};}
     document.getElementById("d").textContent="kontrol: "+new Date().toLocaleTimeString("tr-TR");
   }).catch(function(e){document.getElementById("d").textContent="bağlanamadı ("+e.message+"), tekrar denenecek";});
