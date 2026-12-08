@@ -79,7 +79,7 @@ section{display:none}section.secili{display:block}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">08.12.2026 · Güncelleme 21:11 · 83 maç</div>
+<div class="alt">08.12.2026 · Güncelleme 21:13 · 83 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -369,6 +369,12 @@ section{display:none}section.secili{display:block}
     basliklar.forEach(function(b){r.appendChild(el("th",b))});h.appendChild(r);t.appendChild(h);t.appendChild(g);kart.appendChild(t);
     return [kart,g];
   }
+  function uyar(sec,var_mi){return oku("oran_birlikte")==="1"?sec.every(var_mi):sec.some(var_mi)}
+  function birlikteKutu(kutu,yenile){
+    var et=el("label"),kt=el("input");kt.type="checkbox";kt.className="birlikte";kt.checked=oku("oran_birlikte")==="1";
+    kt.onchange=function(){yaz("oran_birlikte",kt.checked?"1":"");yenile()};
+    et.appendChild(kt);et.appendChild(document.createTextNode(" Sadece seçilenlerin hepsine uyanlar"));kutu.appendChild(et);
+  }
   function gunluk(d,k,av){
     var ml=d.mac.filter(function(m){return m[6]===av&&m[7].length});
     var gunler=[];ml.forEach(function(m){if(gunler.indexOf(m[0])<0)gunler.push(m[0])});
@@ -387,14 +393,14 @@ section{display:none}section.secili{display:block}
     var et=el("label"),kt=el("input");kt.type="checkbox";kt.id="tutan";kt.checked=tutan;
     kt.onchange=function(){yaz("oran_tutan",kt.checked?"1":"");yenile()};
     et.appendChild(kt);et.appendChild(document.createTextNode(" Sadece tutanlar"));sz.appendChild(et);
+    if(sec.length>1)birlikteKutu(sz,yenile);
     k.appendChild(sz);
-    /* birden fazla hipotez seçiliyse maçta hepsi birden olmalı */
     var liste=ml.filter(function(m){
       if(gun!=="tum"&&m[0]!==gun)return false;
       if(!sec.length)return !tutan||m[7].some(function(x){return x.slice(-1)==="+"});
-      return sec.every(function(h){return m[7].some(function(x){return x.slice(0,-1)===h&&(!tutan||x.slice(-1)==="+")})})});
+      return uyar(sec,function(h){return m[7].some(function(x){return x.slice(0,-1)===h&&(!tutan||x.slice(-1)==="+")})})});
     if(gun==="tum")liste.reverse();
-    k.appendChild(el("p",liste.length+" maç"+(sec.length?" ("+sec.join(" + ")+(sec.length>1?" birlikte":"")+")":"")+(tutan?", tutan":"")+". Maça tıklarsan oranları açılır.","not"));
+    k.appendChild(el("p",liste.length+" maç"+(sec.length?" ("+sec.join(oku("oran_birlikte")==="1"?" + ":" veya ")+(sec.length>1&&oku("oran_birlikte")==="1"?" birlikte":"")+")":"")+(tutan?", tutan":"")+". Maça tıklarsan oranları açılır.","not"));
     var t=tabloKur([gun==="tum"?"Tarih":"Saat","Lig","Maç","İY","MS","Hipotezler"]);
     liste.forEach(function(m){
       var r=el("tr");r.style.cursor="pointer";
@@ -445,6 +451,7 @@ section{display:none}section.secili{display:block}
       var et=el("label"),kt=el("input");kt.type="checkbox";kt.id="mactutan";kt.checked=tutan;
       kt.onchange=function(){yaz("oran_mactutan",kt.checked?"1":"");uygula()};
       et.appendChild(kt);et.appendChild(document.createTextNode(" Sadece tutanlar"));sz.appendChild(et);
+      if(sec.length>1)birlikteKutu(sz,uygula);
       function say(d){return bilgi.filter(function(m){return m&&m.dur===d}).length}
       dugme(gz,"Biten maçları "+(bitGiz?"göster":"gizle")+" ("+say("bitti")+")",bitGiz,function(){yaz("oran_bitgizle",bitGiz?"":"1");uygula()}).id="bitenbtn";
       dugme(gz,"Kapandı maçları "+(kapGiz?"göster":"gizle")+" ("+say("kapandı")+")",kapGiz,function(){yaz("oran_kapgizle",kapGiz?"":"1");uygula()}).id="kapbtn";
@@ -453,7 +460,7 @@ section{display:none}section.secili{display:block}
         if(r.className==="saat"){baslik=r;r.style.display=suzuluyor?"none":"";return}
         var m=bilgi[i];if(!m)return;
         var goster=!(bitGiz&&m.dur==="bitti")&&!(kapGiz&&m.dur==="kapandı");
-        if(goster&&sec.length)goster=sec.every(function(h){return m.e.some(function(x){return x[0]===h&&(!tutan||x[1])})});
+        if(goster&&sec.length)goster=uyar(sec,function(h){return m.e.some(function(x){return x[0]===h&&(!tutan||x[1])})});
         else if(goster&&tutan)goster=m.e.some(function(x){return x[1]});
         r.style.display=goster?"":"none";
         if(goster){gorunen++;if(baslik)baslik.style.display=""}});
