@@ -8,15 +8,15 @@ body{font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;margin:0;color:var(--y
 header{background:linear-gradient(135deg,#0f3d2e,#1b6b4a);color:#fff;padding:18px 20px 0}
 h1{font-size:21px;margin:0}
 .alt{opacity:.8;font-size:13px;margin:2px 0 14px}
-nav{display:flex;gap:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
 nav button{font:600 14px "Segoe UI",system-ui,sans-serif;border:0;cursor:pointer;padding:9px 18px;border-radius:10px 10px 0 0;background:#ffffff22;color:#fff}
 nav button.secili{background:var(--zemin);color:var(--koyu)}
 main{padding:14px 20px 40px}
 .not{color:var(--soluk);font-size:13px;margin:0 0 12px}
-.kutular{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:6px 12px;min-width:92px}
-.kutu b{color:var(--vurgu);margin-right:8px}.kutu span{font-size:17px;font-weight:700}
-.kutu small{display:block;color:var(--soluk)}
+.kutular{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:14px;padding-bottom:5px;flex:1;min-width:240px}
+.kutular i{font-style:normal;font-size:12px;opacity:.8}
+.kutu{background:#fff;color:#16241d;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.kutu b{color:#1b6b4a}.kutu small{color:#66756d;font-weight:400}
 .kart{background:var(--kart);border-radius:12px;box-shadow:0 1px 4px #0f3d2e1a}
 .kaydir{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
@@ -79,16 +79,14 @@ section{display:none}section.secili{display:block}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">08.12.2026 · Güncelleme 21:21 · 83 maç</div>
+<div class="alt">08.12.2026 · Güncelleme 21:22 · 83 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
-<nav><button type="button" data-s="maclar">Maçlar</button><button type="button" data-s="hipotezler">Hipotezler</button><button type="button" data-s="ligler">Ligler</button><button type="button" data-s="karsi">Karşılaştır</button></nav>
+<nav><button type="button" data-s="maclar">Maçlar</button><button type="button" data-s="hipotezler">Hipotezler</button><button type="button" data-s="ligler">Ligler</button><button type="button" data-s="karsi">Karşılaştır</button><div class="kutular"><i>Kapanışa göre %60+</i><span class="kutu"><b>#5</b> 2/2 <small>2,5 Üst</small></span><span class="kutu"><b>#6</b> 2/3 <small>2,5 Üst</small></span></div></nav>
 </header>
 <main>
 <section id="maclar" class="secili">
-<p class="not">Kapanışa göre tuttu / tetik</p>
-<div class="kutular"><div class="kutu"><b>#3</b><span>0/5</span><small>MS X</small></div><div class="kutu"><b>#5</b><span>2/2</span><small>2,5 Üst</small></div><div class="kutu"><b>#6</b><span>2/3</span><small>2,5 Üst</small></div><div class="kutu"><b>#7</b><span>2/5</span><small>İY 1,5 Üst</small></div><div class="kutu"><b>G2</b><span>5/9</span><small>KG Var</small></div><div class="kutu"><b>G6</b><span>1/6</span><small>2,5 Alt</small></div></div>
 <p class="not">Sadece hipoteze/öğretiye uyan maçlar. "Şu an" = son bülten okuması (kapanışa kadar değişebilir); "Kapanış" = kesin. Parantezde beklenen sonuç.</p>
 <div class="kart"><table class="maclar"><thead><tr><th>Lig</th><th>Maç</th><th>Durum</th><th>Şu an</th><th>Kapanış</th><th>İY / MS</th></tr></thead>
 <tbody>
