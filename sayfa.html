@@ -47,10 +47,39 @@ section{display:none}section.secili{display:block}
  td[data-b]::before{content:attr(data-b) ": ";color:var(--soluk);font-size:12px;font-weight:400}
  tr.saat{background:none;box-shadow:none;margin:12px 0 4px;padding:0}tr.saat td{border-radius:8px;padding:5px 12px}
 }
+
+.ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.araclar{display:flex;gap:8px;align-items:center;position:relative}
+.araclar input,.ekle input{font:14px "Segoe UI",system-ui,sans-serif;border:0;border-radius:20px;padding:8px 14px;width:240px;max-width:52vw}
+#karsibtn{font:600 14px "Segoe UI",system-ui,sans-serif;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;background:#fff;color:#0f3d2e;white-space:nowrap}
+.sonuc{position:absolute;top:42px;right:0;width:min(560px,94vw);max-height:65vh;overflow:auto;background:#fff;color:#16241d;border-radius:12px;box-shadow:0 8px 30px #0005;z-index:20;display:none}
+.sonuc div{padding:8px 12px;border-bottom:1px solid #e3e9e5;cursor:pointer}.sonuc div:hover{background:#eef2f0}
+.sonuc small{display:block;color:#66756d}
+#panel{display:none;position:fixed;inset:0;background:#eef2f0;color:#16241d;z-index:30;flex-direction:column;padding:12px;gap:8px}
+#panel.acik{display:flex}
+.pbas{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pbas button{font:600 13px "Segoe UI",system-ui,sans-serif;border:1px solid #e3e9e5;background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer}
+.ekle{position:relative}.ekle input{border:1px solid #cdd8d1}.ekle .sonuc{left:0;right:auto}
+#ptablo{overflow:auto;background:#fff;border-radius:10px;flex:1}
+#ptablo table{border-collapse:separate;border-spacing:0;font-size:13px;width:auto}
+#ptablo th,#ptablo td{border-right:1px solid #e3e9e5;border-bottom:1px solid #e3e9e5;padding:4px 8px}
+#ptablo thead th{position:sticky;top:0;background:#0f3d2e;color:#fff;min-width:130px;max-width:190px;vertical-align:top;z-index:2}
+#ptablo thead th small{display:block;font-weight:400;opacity:.85}
+#ptablo tbody th{position:sticky;left:0;background:#eef2f0;color:#0f3d2e;text-align:left;font-weight:600;max-width:210px;z-index:1}
+#ptablo td{text-align:center;font-weight:700}#ptablo td.g{background:#c6efce;color:#006100}
+#ptablo td.y{box-shadow:inset 0 0 0 2px #3b6fd8}
+#ptablo tr.kat th{background:#1b6b4a;color:#fff}#ptablo tr.kat td{background:#1b6b4a}
+.mt td{font-size:13px}
+@media(max-width:720px){.mt tr{padding:6px 0}#ptablo table{display:table}#ptablo thead{display:table-header-group}#ptablo tbody{display:table-row-group}#ptablo tr{display:table-row;box-shadow:none;margin:0;padding:0}#ptablo td,#ptablo th{display:table-cell}#ptablo tbody th{max-width:110px;font-size:11px}#ptablo thead th{display:table-cell;min-width:105px}}
 </style></head><body>
 <header>
+<div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">08.12.2026 · Güncelleme 20:15 · 81 maç</div>
+<div class="alt">08.12.2026 · Güncelleme 20:18 · 81 maç</div>
+</div>
+<div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off">
+<button type="button" id="karsibtn">⇄ Karşılaştır</button><div class="sonuc" id="arasonuc"></div></div>
+</div>
 <nav><button type="button" data-s="maclar">Maçlar</button><button type="button" data-s="hipotezler">Hipotezler</button><button type="button" data-s="ligler">Ligler</button></nav>
 </header>
 <main>
@@ -167,7 +196,9 @@ section{display:none}section.secili{display:block}
 </tbody></table></div>
 </section>
 <section id="hipotezler">
+<div class="secim" id="hipsec"></div><div id="hipana">
 <p class="not">Liste tarihi: 08.12.2026 17:30. Adil olasılık = kapanış oranlarından marj atılmış olasılık; kapanıştan kâr = her tetiklenmede 1 birim (ikisi 05.12 analizinden, güncellenmedi).</p><div class="kart kaydir"><table class="hip"><thead><tr><th>#</th><th>Ad</th><th>Tetiklenme (kapanış oranı)</th><th>Beklenen</th><th>Kaynak</th><th>Avrupa (tuttu/tetik)</th><th>Avrupa dışı</th><th>Toplam</th><th>Adil olasılık</th><th>Kapanıştan kâr</th><th>Durum</th></tr></thead><tbody><tr class=""><td data-b="#"><span class="h">#1</span></td><td data-b="Ad">Evet/Evet formülü</td><td data-b="Tetiklenme (kapanış oranı)">1.Y/2.Y KG &quot;Evet/Evet&quot; &lt; 9.00</td><td data-b="Beklenen">İY 1,5 Üst</td><td data-b="Kaynak">Kullanıcının X&#x27;te gördüğü gönderi</td><td data-b="Avrupa (tuttu/tetik)">26/57</td><td data-b="Avrupa dışı">5/8</td><td data-b="Toplam">31/65 (%48)</td><td data-b="Adil olasılık">%50</td><td data-b="Kapanıştan kâr">-3.65</td><td data-b="Durum">Takipte</td></tr><tr class=""><td data-b="#"><span class="h">#3</span></td><td data-b="Ad">Beraberlik formülü</td><td data-b="Tetiklenme (kapanış oranı)">Favori MS 1.59-2.14 VE X 3.00-3.20</td><td data-b="Beklenen">MS X</td><td data-b="Kaynak">PL 13. hafta 8 maç</td><td data-b="Avrupa (tuttu/tetik)">40/135</td><td data-b="Avrupa dışı">10/30</td><td data-b="Toplam">50/165 (%30)</td><td data-b="Adil olasılık">%26</td><td data-b="Kapanıştan kâr">+4.97</td><td data-b="Durum">Takipte</td></tr><tr class=""><td data-b="#"><span class="h">#4</span></td><td data-b="Ad">Villa–Tottenham profili</td><td data-b="Tetiklenme (kapanış oranı)">MS1 1.60-1.75, X 3.00-3.20, İY1 2.15-2.30, İY X 1.90-2.10, 2.Y 1 1.95-2.10, İlk gol 1 1.45-1.55</td><td data-b="Beklenen">İlk golü deplasman, İY X-2, 2.Y 1, en çok korner ev</td><td data-b="Kaynak">Villa–Everton + Tottenham–Fulham; 05.12: Cerezo 3/4 ✗, Konyaspor ✗, Fleury–Bastia 4/4 ✓, Wacker Innsbruck ✗, Hamilton–East Kilbride ✗ (2.Y 1-1), Andorra–Oviedo ✗ (İY 1-0), St Etienne–Nancy ✗; 06.12: Batman–Keçiörengücü ✗ (ilk golü ev)</td><td data-b="Avrupa (tuttu/tetik)">3/9</td><td data-b="Avrupa dışı">0/1</td><td data-b="Toplam">3/10 (%30)</td><td data-b="Adil olasılık">–</td><td data-b="Kapanıştan kâr">–</td><td data-b="Durum">Takipte (05.12&#x27;den itibaren tüm liglerde)</td></tr><tr class=""><td data-b="#"><span class="h">#5</span></td><td data-b="Ad">2,5 ≈ Ev İY 0,5</td><td data-b="Tetiklenme (kapanış oranı)">2,5 Üst &lt; 1.90 VE abs(2,5 Üst − Ev Sahibi 1.Y 0,5 Üst) &lt;= 0.05 VE abs(2,5 Alt − Ev Sahibi 1.Y 0,5 Alt) &lt;= 0.05</td><td data-b="Beklenen">MS 2,5 Üst</td><td data-b="Kaynak">Oğuz, 04.12</td><td data-b="Avrupa (tuttu/tetik)">31/67</td><td data-b="Avrupa dışı">8/25</td><td data-b="Toplam">39/92 (%42)</td><td data-b="Adil olasılık">%51</td><td data-b="Kapanıştan kâr">-1.94</td><td data-b="Durum">Takipte</td></tr><tr class=""><td data-b="#"><span class="h">#6</span></td><td data-b="Ad">2,5 ≈ Dep İY 0,5 (ters)</td><td data-b="Tetiklenme (kapanış oranı)">2,5 Üst &lt; 1.90 VE abs(2,5 Üst − Deplasman 1.Y 0,5 Alt) &lt;= 0.05 VE abs(2,5 Alt − Deplasman 1.Y 0,5 Üst) &lt;= 0.05</td><td data-b="Beklenen">MS 2,5 Üst</td><td data-b="Kaynak">Oğuz, 04.12</td><td data-b="Avrupa (tuttu/tetik)">22/36</td><td data-b="Avrupa dışı">7/11</td><td data-b="Toplam">29/47 (%62)</td><td data-b="Adil olasılık">%52</td><td data-b="Kapanıştan kâr">+0.09</td><td data-b="Durum">Takipte</td></tr><tr class=""><td data-b="#"><span class="h">#7</span></td><td data-b="Ad">Dev favori ev</td><td data-b="Tetiklenme (kapanış oranı)">MS 1 &lt; 1.24</td><td data-b="Beklenen">İY 1,5 Üst</td><td data-b="Kaynak">götüm (Hasan), 04.12</td><td data-b="Avrupa (tuttu/tetik)">34/74</td><td data-b="Avrupa dışı">17/34</td><td data-b="Toplam">51/108 (%47)</td><td data-b="Adil olasılık">%45</td><td data-b="Kapanıştan kâr">-1.55 (7 bahis, İY 1,5 oranı olanlar)</td><td data-b="Durum">Takipte</td></tr><tr class=""><td data-b="#"><span class="h">G1</span></td><td data-b="Ad">İlk gol deplasman</td><td data-b="Tetiklenme (kapanış oranı)">İlk gol &quot;2&quot; oranı 2.20-2.45</td><td data-b="Beklenen">İlk golü deplasman atar</td><td data-b="Kaynak">Villa 2.23, Spurs 2.36, Chelsea 2.41</td><td data-b="Avrupa (tuttu/tetik)">13/33</td><td data-b="Avrupa dışı">4/7</td><td data-b="Toplam">17/40 (%42)</td><td data-b="Adil olasılık">%36</td><td data-b="Kapanıştan kâr">+2.20</td><td data-b="Durum">Gözlem</td></tr><tr class=""><td data-b="#"><span class="h">G2</span></td><td data-b="Ad">Deplasman favori, 1X ≈ HMS 1:0</td><td data-b="Tetiklenme (kapanış oranı)">MS 2 &lt; MS 1 VE abs(Çifte Şans 1-X − Handikaplı MS (1:0) 1) &lt;= 0.01</td><td data-b="Beklenen">KG Var</td><td data-b="Kaynak">götüm (Hasan), 04.12</td><td data-b="Avrupa (tuttu/tetik)">63/110</td><td data-b="Avrupa dışı">38/59</td><td data-b="Toplam">101/169 (%60)</td><td data-b="Adil olasılık">%53</td><td data-b="Kapanıştan kâr">-3.48</td><td data-b="Durum">Gözlem; fark koşulu anlamsız olabilir (aşağıda)</td></tr><tr class="kapali"><td data-b="#"><span class="h">G3</span></td><td data-b="Ad">1.Y ÇŞ 1-X ≈ 2.Y KG Yok</td><td data-b="Tetiklenme (kapanış oranı)">abs(1.Y Çifte Şans 1-X − 2.Y KG Yok) &lt;= 0.03</td><td data-b="Beklenen">MS X</td><td data-b="Kaynak">Arşiv taraması 05.12</td><td data-b="Avrupa (tuttu/tetik)">16/36</td><td data-b="Avrupa dışı">2/11</td><td data-b="Toplam">18/47 (%38)</td><td data-b="Adil olasılık">%28</td><td data-b="Kapanıştan kâr">+12.7</td><td data-b="Durum">KAPANDI (06.12 00:31, Oğuz; lig filtresi sonrası 7&#x27;de 1 / 7&#x27;de 1 / 8&#x27;de 1)</td></tr><tr class="kapali"><td data-b="#"><span class="h">G4</span></td><td data-b="Ad">1.Y ÇŞ 1-X ≈ ÇŞ 1-2</td><td data-b="Tetiklenme (kapanış oranı)">abs(1.Y Çifte Şans 1-X − Çifte Şans 1-2) &lt;= 0.03</td><td data-b="Beklenen">İY 1,5 Üst</td><td data-b="Kaynak">Arşiv taraması 05.12</td><td data-b="Avrupa (tuttu/tetik)">24/45</td><td data-b="Avrupa dışı">5/16</td><td data-b="Toplam">29/61 (%48)</td><td data-b="Adil olasılık">%38</td><td data-b="Kapanıştan kâr">+7.7</td><td data-b="Durum">KAPANDI (06.12 00:31, Oğuz; lig filtresi sonrası 7&#x27;de 1 / 7&#x27;de 1 / 8&#x27;de 1)</td></tr><tr class="kapali"><td data-b="#"><span class="h">G5</span></td><td data-b="Ad">1.Y ÇŞ X-2 ≈ ÇŞ 1-2</td><td data-b="Tetiklenme (kapanış oranı)">abs(1.Y Çifte Şans X-2 − Çifte Şans 1-2) &lt;= 0.03</td><td data-b="Beklenen">MS X</td><td data-b="Kaynak">Arşiv taraması 05.12</td><td data-b="Avrupa (tuttu/tetik)">16/51</td><td data-b="Avrupa dışı">4/16</td><td data-b="Toplam">20/67 (%30)</td><td data-b="Adil olasılık">%27</td><td data-b="Kapanıştan kâr">+10.3</td><td data-b="Durum">KAPANDI (06.12 00:31, Oğuz; lig filtresi sonrası 7&#x27;de 1 / 7&#x27;de 1 / 8&#x27;de 1)</td></tr><tr class=""><td data-b="#"><span class="h">G6</span></td><td data-b="Ad">2,5 Üst ≈ KG Var</td><td data-b="Tetiklenme (kapanış oranı)">abs(2,5 Üst − KG Var) &lt;= 0.03</td><td data-b="Beklenen">2,5 Alt</td><td data-b="Kaynak">Arşiv taraması 05.12</td><td data-b="Avrupa (tuttu/tetik)">46/122</td><td data-b="Avrupa dışı">16/33</td><td data-b="Toplam">62/155 (%40)</td><td data-b="Adil olasılık">%41</td><td data-b="Kapanıştan kâr">+2.4</td><td data-b="Durum">Gözlem (ileriye dönük test)</td></tr><tr class=""><td data-b="#"><span class="h">G7</span></td><td data-b="Ad">2,5 ≈ KG çifti (G6 daraltılmış)</td><td data-b="Tetiklenme (kapanış oranı)">2,5 Üst ile KG Var farkı ≤ 0.03 VE 2,5 Alt ile KG Yok farkı ≤ 0.03</td><td data-b="Beklenen">2,5 Alt</td><td data-b="Kaynak">Arşiv taraması 05.12 20:50, Oğuz onayı 06.12 00:24</td><td data-b="Avrupa (tuttu/tetik)">33/70</td><td data-b="Avrupa dışı">14/20</td><td data-b="Toplam">47/90 (%52) (geçmiş dahil)</td><td data-b="Adil olasılık">–</td><td data-b="Kapanıştan kâr">–</td><td data-b="Durum">Gözlem. Kural öncesi 30/52, sonrası (05.12 20:50+) 17/38</td></tr><tr class=""><td data-b="#"><span class="h">G2a</span></td><td data-b="Ad">Gözlem 2, dengeli maç</td><td data-b="Tetiklenme (kapanış oranı)">Gözlem 2 koşulu VE Çifte Şans 1-X ≤ 1.35</td><td data-b="Beklenen">KG Var</td><td data-b="Kaynak">Oğuz 06.12</td><td data-b="Avrupa (tuttu/tetik)">50/79</td><td data-b="Avrupa dışı">32/51</td><td data-b="Toplam">82/130 (%63) (geçmiş dahil)</td><td data-b="Adil olasılık">–</td><td data-b="Kapanıştan kâr">–</td><td data-b="Durum">Gözlem. Kural öncesi 58/78, sonrası (06.12 00:39+) 24/52</td></tr><tr class=""><td data-b="#"><span class="h">#6a</span></td><td data-b="Ad">#6, dengeli maç</td><td data-b="Tetiklenme (kapanış oranı)">#6 koşulu VE Çifte Şans 1-X ≤ 1.34</td><td data-b="Beklenen">MS 2,5 Üst</td><td data-b="Kaynak">Oğuz 06.12</td><td data-b="Avrupa (tuttu/tetik)">16/22</td><td data-b="Avrupa dışı">4/6</td><td data-b="Toplam">20/28 (%71) (geçmiş dahil)</td><td data-b="Adil olasılık">–</td><td data-b="Kapanıştan kâr">–</td><td data-b="Durum">Takipte. Kural öncesi 19/24, sonrası (06.12 00:39+) 1/4</td></tr><tr class=""><td data-b="#"><span class="h">G8</span></td><td data-b="Ad">En çok gol 1.Y ≈ Ev sahibi 1.Y</td><td data-b="Tetiklenme (kapanış oranı)">En Çok Gol Olacak Yarı &quot;1. Y&quot; ile Ev Sahibi Hangi Yarıda Daha Çok Gol Atar &quot;1.&quot; farkı ≤ 0.03</td><td data-b="Beklenen">MS 2,5 Üst</td><td data-b="Kaynak">Oğuz 06.12 15:19</td><td data-b="Avrupa (tuttu/tetik)">26/39</td><td data-b="Avrupa dışı">5/8</td><td data-b="Toplam">31/47 (%66) (geçmiş dahil)</td><td data-b="Adil olasılık">–</td><td data-b="Kapanıştan kâr">–</td><td data-b="Durum">Gözlem. Kural öncesi 18/29, sonrası (06.12 15:19+) 13/18</td></tr></tbody></table></div>
+</div><div class="secim" id="gunsec"></div><div id="hipek"></div>
 </section>
 <section id="ligler">
 <div class="secim" id="ligsec"></div>
@@ -176,6 +207,178 @@ section{display:none}section.secili{display:block}
 <iframe id="ligcerceve" title="Lig tablosu"></iframe>
 </section>
 </main>
+<div id="panel">
+<div class="pbas"><button type="button" id="pkapat">← Geri</button><div class="ekle"><input id="ekle" type="search" placeholder="Maç ekle (en fazla 4)…" autocomplete="off"><div class="sonuc" id="eklesonuc"></div></div>
+<label><input type="checkbox" id="yakin"> sadece yakın oranlar</label></div>
+<p class="not" id="pnot">Yeşil = tutan oran. Mavi çerçeve = ilk maçın oranına 0,05 içinde.</p>
+<div id="ptablo"></div></div>
+<script>
+(function(){
+  var KAYNAK="https://raw.githubusercontent.com/OgiWann/Oran/veri/site/";
+  var yerel=location.protocol==="file:";
+  var onbellek={},bekleyen={},ana=false,alt="ana",secili=[];
+  function oku(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function yaz(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  try{secili=JSON.parse(oku("oran_karsi")||"[]")}catch(e){}
+  var $=function(i){return document.getElementById(i)};
+  Object.defineProperty(window,"OKUYOR",{configurable:true,set:function(v){ana=v},get:function(){
+    var a=$("ara");
+    return ana||$("panel").className==="acik"||(a&&(a.value!==""||document.activeElement===a))||
+      (alt!=="ana"&&$("hipotezler").className.indexOf("secili")>=0)}});
+  window.VERI=function(ad,veri){onbellek[ad]=veri;(bekleyen[ad]||[]).forEach(function(f){f(veri)});delete bekleyen[ad]};
+  function yukle(ad,tamam){
+    if(onbellek[ad]){tamam(onbellek[ad]);return}
+    if(bekleyen[ad]){bekleyen[ad].push(tamam);return}
+    bekleyen[ad]=[tamam];
+    function hata(){var l=bekleyen[ad]||[];delete bekleyen[ad];l.forEach(function(f){f(null)})}
+    if(yerel){var s=document.createElement("script");s.src="site/"+ad+".js?t="+Date.now();s.onerror=hata;document.body.appendChild(s);return}
+    fetch(KAYNAK+ad+".js?t="+Math.floor(Date.now()/300000)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+      window.VERI(ad,JSON.parse(t.slice(t.indexOf(",")+1,t.lastIndexOf(")"))))}).catch(hata);
+  }
+  function el(tur,metin,sinif){var e=document.createElement(tur);if(metin!=null)e.textContent=metin;if(sinif)e.className=sinif;return e}
+  function kisa(g){return g.slice(8,10)+"."+g.slice(5,7)}
+  function cip(t){var s=t.slice(-1);return el("span",t.slice(0,-1)+(s==="+"?" ✓":s==="-"?" ✗":""),"h"+(s==="+"?" ok":s==="-"?" no":""))}
+  function kimlik(m){return m[0]+"|"+m[3]+"|"+m[2]}
+  function sade(s){return s.toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ç/g,"c").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ü/g,"u")}
+  function aramaKur(girdi,kutu){
+    function ara(){
+      var q=sade(girdi.value.trim());
+      if(q.length<2){kutu.style.display="none";return}
+      kutu.style.display="block";
+      yukle("dizin",function(d){
+        kutu.innerHTML="";
+        if(!d){kutu.appendChild(el("div","Maç listesi henüz yüklenmedi, birkaç dakika sonra tekrar dene."));return}
+        var parcalar=q.split(" ");
+        var bulunan=d.mac.filter(function(m){var t=sade(m[3]+" "+m[2]+" "+kisa(m[0]));return parcalar.every(function(p){return t.indexOf(p)>=0})}).reverse().slice(0,40);
+        if(!bulunan.length)kutu.appendChild(el("div","Bulunamadı."));
+        bulunan.forEach(function(m){
+          var s=el("div");s.appendChild(el("b",m[3]));
+          s.appendChild(el("small",kisa(m[0])+" "+m[1]+" · "+m[2]+(m[5]?" · İY "+m[4]+" / MS "+m[5]:" · sonuç bekleniyor")));
+          m[7].forEach(function(t){s.appendChild(cip(t))});
+          s.onclick=function(){ekle(kimlik(m));girdi.value="";kutu.style.display="none";girdi.blur()};
+          kutu.appendChild(s)});
+      });
+    }
+    girdi.oninput=ara;girdi.onfocus=ara;
+    document.addEventListener("click",function(e){if(!girdi.parentNode.contains(e.target))kutu.style.display="none"});
+  }
+  function say(){$("karsibtn").textContent="⇄ Karşılaştır"+(secili.length?" ("+secili.length+")":"")}
+  function ekle(k){
+    if(secili.indexOf(k)<0){secili.push(k);if(secili.length>4)secili.shift()}
+    yaz("oran_karsi",JSON.stringify(secili));say();ac();
+  }
+  function ac(){$("panel").className="acik";ciz()}
+  var cizim=0;
+  function ciz(){
+    var sira=++cizim,kutu=$("ptablo");
+    kutu.innerHTML="";
+    if(!secili.length){kutu.appendChild(el("p","Yukarıdaki kutudan maç arayıp ekle.","not"));return}
+    kutu.appendChild(el("p","Yükleniyor…","not"));
+    yukle("dizin",function(d){
+      if(sira!==cizim)return;
+      if(!d){kutu.firstChild.textContent="Veri henüz yüklenmedi, birkaç dakika sonra tekrar dene.";return}
+      var ml=secili.map(function(k){return d.mac.filter(function(m){return kimlik(m)===k})[0]}).filter(Boolean);
+      var kalan=ml.length,veriler=[];
+      if(!kalan){kutu.firstChild.textContent="Seçili maç bulunamadı.";return}
+      ml.forEach(function(m,i){yukle(m[8],function(p){veriler[i]=p;if(--kalan===0&&sira===cizim)tablo(d,ml,veriler)})});
+    });
+  }
+  function tablo(d,ml,veriler){
+    var kutu=$("ptablo"),satirlar={},adlar=[];
+    ml.forEach(function(m,i){
+      var p=veriler[i];if(!p||!p.m[m[9]])return;
+      var a=p.m[m[9]];
+      for(var j=0;j<a.length;j+=3){
+        var k=p.k[a[j]],id=k[2]+"|"+k[3];
+        if(!satirlar[id]){satirlar[id]={kat:k[0],sira:k[1],market:k[2],sec:k[3],o:[]};adlar.push(id)}
+        satirlar[id].o[i]=[a[j+1],a[j+2]];
+      }
+    });
+    adlar.sort(function(x,y){var a=satirlar[x],b=satirlar[y];return a.kat-b.kat||a.sira-b.sira||a.market.localeCompare(b.market,"tr",{numeric:true})});
+    var t=el("table"),bas=el("thead"),tr=el("tr");tr.appendChild(el("th","Market"));
+    ml.forEach(function(m){
+      var th=el("th",m[3]);th.appendChild(el("small",kisa(m[0])+" "+m[1]+" · "+m[2]));
+      th.appendChild(el("small",m[5]?"İY "+m[4]+" / MS "+m[5]:"sonuç bekleniyor"));
+      var b=el("button","× çıkar");b.type="button";b.onclick=function(e){e.stopPropagation();secili=secili.filter(function(k){return k!==kimlik(m)});yaz("oran_karsi",JSON.stringify(secili));say();ciz()};
+      th.appendChild(b);tr.appendChild(th)});
+    bas.appendChild(tr);t.appendChild(bas);
+    var govde=el("tbody"),onceki=-1,sadeceYakin=$("yakin").checked&&ml.length>1;
+    adlar.forEach(function(id){
+      var s=satirlar[id],ilk=s.o[0];
+      var yakin=ml.map(function(_,i){return i>0&&ilk&&s.o[i]&&Math.abs(s.o[i][0]-ilk[0])<=0.0501});
+      if(sadeceYakin&&yakin.indexOf(true)<0)return;
+      if(s.kat!==onceki){onceki=s.kat;var k=el("tr",null,"kat");k.appendChild(el("th",d.kat[s.kat]));var bos=el("td");bos.colSpan=ml.length;k.appendChild(bos);govde.appendChild(k)}
+      var r=el("tr");r.appendChild(el("th",s.market+" · "+s.sec));
+      ml.forEach(function(_,i){var o=s.o[i];r.appendChild(el("td",o?o[0].toFixed(2):"-",o?((o[1]?"g":"")+(yakin[i]?" y":"")):""))});
+      govde.appendChild(r)});
+    t.appendChild(govde);kutu.innerHTML="";kutu.appendChild(t);
+  }
+  var SIRA=["#1","#3","#4","#5","#6","#7","G1","G2","G6","G7","G2a","#6a","G8"];
+  var SEKMELER=[["ana","Ana tablo"],["av","Avrupa maçları"],["dis","Avrupa dışı maçları"],["dokum","Avrupa lig dökümü"]];
+  function altSec(ad){
+    alt=ad;yaz("oran_hipalt",ad);
+    var ks=$("hipsec");ks.innerHTML="";
+    SEKMELER.forEach(function(x){var b=el("button",x[1],x[0]===ad?"secili":"");b.type="button";b.onclick=function(){altSec(x[0])};ks.appendChild(b)});
+    $("hipana").style.display=ad==="ana"?"":"none";
+    $("gunsec").innerHTML="";var k=$("hipek");k.innerHTML="";
+    if(ad==="ana")return;
+    k.appendChild(el("p","Yükleniyor…","not"));
+    yukle("dizin",function(d){
+      if(alt!==ad)return;k.innerHTML="";
+      if(!d){k.appendChild(el("p","Veri henüz yüklenmedi, birkaç dakika sonra tekrar dene.","not"));return}
+      if(ad==="dokum")dokum(d,k);else gunluk(d,k,ad==="av"?1:0);
+    });
+  }
+  function tabloKur(basliklar){
+    var kart=el("div",null,"kart kaydir"),t=el("table",null,"mt"),h=el("thead"),r=el("tr"),g=el("tbody");
+    basliklar.forEach(function(b){r.appendChild(el("th",b))});h.appendChild(r);t.appendChild(h);t.appendChild(g);kart.appendChild(t);
+    return [kart,g];
+  }
+  function gunluk(d,k,av){
+    var ml=d.mac.filter(function(m){return m[6]===av&&m[7].length});
+    var gunler=[];ml.forEach(function(m){if(gunler.indexOf(m[0])<0)gunler.push(m[0])});
+    if(!gunler.length){k.appendChild(el("p","Maç yok.","not"));return}
+    var gun=gunler.indexOf(oku("oran_gun"))>=0?oku("oran_gun"):gunler[gunler.length-1];
+    var gs=$("gunsec");gs.innerHTML="";
+    gunler.forEach(function(g){var b=el("button",kisa(g),g===gun?"secili":"");b.type="button";
+      b.onclick=function(){yaz("oran_gun",g);k.innerHTML="";gunluk(d,k,av)};gs.appendChild(b)});
+    var liste=ml.filter(function(m){return m[0]===gun});
+    k.appendChild(el("p",liste.length+" maç hipoteze uyuyor. Maça tıklarsan oranları açılır.","not"));
+    var t=tabloKur(["Saat","Lig","Maç","İY","MS","Hipotezler"]);
+    liste.forEach(function(m){
+      var r=el("tr");r.style.cursor="pointer";
+      r.appendChild(el("td",m[1]));r.appendChild(el("td",m[2],"lig"));r.appendChild(el("td",m[3],"mac"));
+      var a=el("td",m[4],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
+      var b=el("td",m[5],"skor");b.setAttribute("data-b","MS");r.appendChild(b);
+      var c=el("td");m[7].forEach(function(x){c.appendChild(cip(x))});r.appendChild(c);
+      r.onclick=function(){ekle(kimlik(m))};t[1].appendChild(r)});
+    k.appendChild(t[0]);
+  }
+  function dokum(d,k){
+    var lig={};
+    d.mac.forEach(function(m){if(m[6]!==1)return;m[7].forEach(function(x){
+      var s=x.slice(-1),h=x.slice(0,-1);if(s==="?")return;
+      var l=lig[m[2]]||(lig[m[2]]={});var c=l[h]||(l[h]=[0,0]);c[1]++;if(s==="+")c[0]++})});
+    k.appendChild(el("p","Tuttu / tetik. Toplam sütunu G2a ve #6a'yı saymaz.","not"));
+    var t=tabloKur(["Lig","Toplam"].concat(SIRA));
+    Object.keys(lig).sort(function(a,b){return a.localeCompare(b,"tr")}).forEach(function(ad){
+      var l=lig[ad],tu=0,te=0;Object.keys(l).forEach(function(h){if(h!=="G2a"&&h!=="#6a"){tu+=l[h][0];te+=l[h][1]}});
+      var r=el("tr");r.appendChild(el("td",ad,"mac"));
+      [["Toplam",[tu,te]]].concat(SIRA.map(function(h){return [h,l[h]]})).forEach(function(c){
+        var td=el("td",c[1]?c[1][0]+"/"+c[1][1]:"");td.setAttribute("data-b",c[0]);r.appendChild(td)});
+      t[1].appendChild(r)});
+    k.appendChild(t[0]);
+  }
+  aramaKur($("ara"),$("arasonuc"));aramaKur($("ekle"),$("eklesonuc"));
+  $("karsibtn").onclick=ac;
+  $("pkapat").onclick=function(){$("panel").className=""};
+  $("yakin").onchange=ciz;
+  say();
+  var kayitli=oku("oran_hipalt");
+  altSec(SEKMELER.some(function(x){return x[0]===kayitli})?kayitli:"ana");
+})();
+</script>
+
 <script>
 (function(){
   var LIGLER=[{"ad": "Premier Lig", "haftalar": [{"ad": "02.12–03.12 (9 maç)", "dosya": "ligler/premier-lig_2026-12-02.html", "v": "4d570bac"}, {"ad": "05.12–06.12 (10 maç)", "dosya": "ligler/premier-lig_2026-12-05.html", "v": "75f262c5"}]}, {"ad": "La Liga", "haftalar": [{"ad": "15. hafta · 04.12–07.12 (10 maç)", "dosya": "ligler/la-liga_2026-12-04.html", "v": "4c514583"}]}, {"ad": "Serie A", "haftalar": [{"ad": "14. hafta · 04.12–07.12 (10 maç)", "dosya": "ligler/serie-a_2026-12-04.html", "v": "ec670a36"}]}, {"ad": "Bundesliga", "haftalar": [{"ad": "12. hafta · 04.12–06.12 (9 maç)", "dosya": "ligler/bundesliga_2026-12-04.html", "v": "e14c608d"}]}, {"ad": "Ligue 1", "haftalar": [{"ad": "13. hafta · 04.12–06.12 (9 maç)", "dosya": "ligler/ligue-1_2026-12-04.html", "v": "ae5d148c"}]}, {"ad": "Süper Lig", "haftalar": [{"ad": "14. hafta · 04.12–07.12 (9 maç)", "dosya": "ligler/super-lig_2026-12-04.html", "v": "6a56c533"}]}];
@@ -228,7 +431,7 @@ section{display:none}section.secili{display:block}
   dugmeler.forEach(function(x){x.onclick=function(){sec(x.getAttribute("data-s"))}});
   var ilk=oku("oran_sekme");
   sec(ilk==="hipotezler"||ilk==="ligler"?ilk:"maclar");
-  if(yerel)setInterval(function(){if(acik!=="ligler")location.reload()},60000);
+  if(yerel)setInterval(function(){if(!window.OKUYOR)location.reload()},60000);
 })();
 </script>
 </body></html>
