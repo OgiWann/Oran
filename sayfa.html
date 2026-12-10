@@ -38,7 +38,7 @@ section{display:none}section.secili{display:block}
 .secim{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .secim button{font:600 13px var(--font);border:1px solid var(--cizgi);background:var(--kart);color:var(--koyu);border-radius:20px;padding:6px 14px;cursor:pointer}
 .secim button.secili{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
-#ligcerceve{width:100%;height:calc(100vh - 250px);min-height:420px;border:1px solid var(--cizgi);border-radius:10px;background:#fff}
+#ligcerceve{width:100%;height:calc(100vh - 190px);min-height:420px;border:1px solid var(--cizgi);border-radius:10px;background:#fff}
 @media(max-width:720px){
  header{padding:14px 12px 0}main{padding:12px 10px 40px}
  .kart{background:none;box-shadow:none;overflow:visible}
@@ -133,6 +133,11 @@ body{font-size:15px}td.lig{font-size:13px}
 @media(min-width:721px){.sabit,.maclar{table-layout:fixed}.maclar th:nth-child(1){width:13%}.maclar th:nth-child(2){width:20%}.maclar th:nth-child(3){width:8%}.maclar th:nth-child(4){width:26%}.maclar th:nth-child(5){width:26%}.maclar th:nth-child(6){width:7%}}
 @media(min-width:721px){#ptablo{overflow-x:hidden;max-width:1100px;margin:0 auto}#ptablo table{width:100%;table-layout:fixed}#ptablo td{min-width:0;max-width:none}#ptablo thead th:first-child,#ptablo tbody th{width:130px;min-width:130px;max-width:130px}#ptablo thead th.ara,#ptablo td.ara{width:14px;min-width:0}}
 .ikara{width:min(420px,100%);margin:0 0 10px}.ekle input{width:340px;max-width:80vw}
+main:has(#ligler.secili){max-width:1700px}
+.ligduzen{display:flex;gap:14px;align-items:flex-start}.ligsol{flex:0 0 190px}.ligsag{flex:1;min-width:0}
+#ligsec{flex-direction:column;align-items:stretch;gap:4px;margin:0}#ligsec button{text-align:left;border-radius:8px;padding:7px 12px}
+#haftasec select{font:inherit;font-size:14px;color:var(--yazi);background:var(--kart);border:1px solid var(--cizgi);border-radius:8px;padding:6px 12px;cursor:pointer}
+@media(max-width:720px){.ligduzen{flex-direction:column}.ligsol{flex:none;width:100%}#ligsec{flex-direction:row;flex-wrap:wrap}}
 #macgiz{align-items:center}#macgiz label{font-size:13px;cursor:pointer;white-space:nowrap}
 html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 .sonuc,html.koyu .sonuc{background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi)}
@@ -144,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">09.12.2026 · Güncelleme 03:36 · 54 maç</div>
+<div class="alt">09.12.2026 · Güncelleme 03:46 · 54 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -240,10 +245,8 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 </div><div class="secim" id="gunsec"></div><div id="hipek"></div>
 </section>
 <section id="ligler">
-<div class="secim" id="ligsec"></div>
-<div class="secim" id="haftasec"></div>
-<p class="not" id="ligdurum">Yeşil = tutan oran. Tabloyu aşağı kaydırabilirsin.</p>
-<iframe id="ligcerceve" title="Lig tablosu"></iframe>
+<div class="ligduzen"><div class="ligsol"><div class="secim" id="ligsec"></div></div>
+<div class="ligsag"><div class="secim" id="haftasec"></div><iframe id="ligcerceve" title="Lig tablosu"></iframe></div></div>
 </section>
 <section id="karsi">
 <div class="pbas"><div class="ekle"><input id="ekle" type="search" placeholder="Karşılaştırmaya maç ekle (en fazla 3)…" autocomplete="off"><div class="sonuc" id="eklesonuc"></div></div>
@@ -566,7 +569,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 
 <script>
 (function(){
-  var LIGLER=[{"ad": "Premier Lig", "haftalar": [{"ad": "02.12–03.12 (9 maç)", "dosya": "ligler/premier-lig_2026-12-02.html", "v": "17ac6ddd"}, {"ad": "05.12–06.12 (10 maç)", "dosya": "ligler/premier-lig_2026-12-05.html", "v": "3de3b194"}]}, {"ad": "La Liga", "haftalar": [{"ad": "15. hafta · 04.12–07.12 (10 maç)", "dosya": "ligler/la-liga_2026-12-04.html", "v": "3040258d"}]}, {"ad": "Serie A", "haftalar": [{"ad": "14. hafta · 04.12–07.12 (10 maç)", "dosya": "ligler/serie-a_2026-12-04.html", "v": "54528c32"}]}, {"ad": "Bundesliga", "haftalar": [{"ad": "12. hafta · 04.12–06.12 (9 maç)", "dosya": "ligler/bundesliga_2026-12-04.html", "v": "9ddbd2d3"}]}, {"ad": "Ligue 1", "haftalar": [{"ad": "13. hafta · 04.12–06.12 (9 maç)", "dosya": "ligler/ligue-1_2026-12-04.html", "v": "4299ff98"}]}, {"ad": "Süper Lig", "haftalar": [{"ad": "14. hafta · 04.12–07.12 (9 maç)", "dosya": "ligler/super-lig_2026-12-04.html", "v": "44a16833"}]}];
+  var LIGLER=[{"ad": "Premier Lig", "haftalar": [{"ad": "02.12–03.12", "dosya": "ligler/premier-lig_2026-12-02.html", "v": "e64268bb"}, {"ad": "05.12–06.12", "dosya": "ligler/premier-lig_2026-12-05.html", "v": "1ad0c68b"}]}, {"ad": "La Liga", "haftalar": [{"ad": "04.12–07.12 · 15. hafta", "dosya": "ligler/la-liga_2026-12-04.html", "v": "cf29e5b5"}]}, {"ad": "Serie A", "haftalar": [{"ad": "04.12–07.12 · 14. hafta", "dosya": "ligler/serie-a_2026-12-04.html", "v": "984c83c9"}]}, {"ad": "Bundesliga", "haftalar": [{"ad": "04.12–06.12 · 12. hafta", "dosya": "ligler/bundesliga_2026-12-04.html", "v": "b8753fc4"}]}, {"ad": "Ligue 1", "haftalar": [{"ad": "04.12–06.12 · 13. hafta", "dosya": "ligler/ligue-1_2026-12-04.html", "v": "fbdd2988"}]}, {"ad": "Süper Lig", "haftalar": [{"ad": "04.12–07.12 · 14. hafta", "dosya": "ligler/super-lig_2026-12-04.html", "v": "0f07e92a"}]}];
   var KAYNAK="https://raw.githubusercontent.com/OgiWann/Oran/veri/";
   var yerel=location.protocol==="file:";
   var dugmeler=document.querySelectorAll("nav button");
@@ -578,7 +581,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     if(secili)b.className="secili";b.onclick=tikla;kutu.appendChild(b);
   }
   function goster(h){
-    var f=document.getElementById("ligcerceve"),n=document.getElementById("ligdurum");
+    var f=document.getElementById("ligcerceve");
     if(!h){f.removeAttribute("srcdoc");f.src="about:blank";yuklu="";return}
     if(yuklu===h.dosya+h.v)return;
     yuklu=h.dosya+h.v;
@@ -595,15 +598,13 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     if(!l){goster(null);return}
     var h=l.haftalar.filter(function(x){return x.dosya===oku("oran_hafta_"+l.ad)})[0]||l.haftalar[l.haftalar.length-1];
     LIGLER.forEach(function(x){dugme(ls,x.ad,x===l,function(){yaz("oran_lig",x.ad);ligCiz()})});
-    l.haftalar.forEach(function(x){dugme(hs,x.ad,x===h,function(){
+    var sel=document.createElement("select");sel.title="Hafta / tarih seç";
+    l.haftalar.slice().reverse().forEach(function(x){var o=document.createElement("option");o.value=l.haftalar.indexOf(x);o.textContent=x.ad;if(x===h)o.selected=true;sel.appendChild(o)});
+    sel.onchange=function(){var x=l.haftalar[+sel.value];
       if(x===l.haftalar[l.haftalar.length-1]){try{localStorage.removeItem("oran_hafta_"+l.ad)}catch(e){}}
       else yaz("oran_hafta_"+l.ad,x.dosya);
-      yuklu="";ligCizHafta(l,x)})});
-    goster(h);
-  }
-  function ligCizHafta(l,h){
-    var hs=document.getElementById("haftasec").children;
-    l.haftalar.forEach(function(x,i){hs[i].className=x===h?"secili":""});
+      yuklu="";goster(x)};
+    hs.appendChild(sel);
     goster(h);
   }
   function sec(ad){
