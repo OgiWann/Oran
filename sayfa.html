@@ -132,7 +132,7 @@ html.koyu .d{background:#2a2a28}html.koyu .d.bekliyor{background:#45380f;color:#
 body{font-size:15px}td.lig{font-size:13px}
 @media(min-width:721px){.sabit,.maclar{table-layout:fixed}.maclar th:nth-child(1){width:13%}.maclar th:nth-child(2){width:20%}.maclar th:nth-child(3){width:8%}.maclar th:nth-child(4){width:26%}.maclar th:nth-child(5){width:26%}.maclar th:nth-child(6){width:7%}}
 @media(min-width:721px){#ptablo{overflow-x:hidden;max-width:1100px;margin:0 auto}#ptablo table{width:100%;table-layout:fixed}#ptablo td{min-width:0;max-width:none}#ptablo thead th:first-child,#ptablo tbody th{width:130px;min-width:130px;max-width:130px}#ptablo thead th.ara,#ptablo td.ara{width:14px;min-width:0}}
-.ikor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px}.ikiz2>div:first-child .mt th:nth-child(1){width:46px}.ikiz2>div:first-child .mt th:nth-child(2){width:34%}.ikiz2>div:first-child .mt th:nth-child(3){width:78px}.ikiz2>div:first-child .mt th:nth-child(4),.ikiz2>div:first-child .mt th:nth-child(5){width:52px}.ikiz2>div:last-child .mt th:nth-child(1){width:30%}.ikiz2>div:last-child .mt th:nth-child(2),.ikiz2>div:last-child .mt th:nth-child(5),.ikiz2>div:last-child .mt th:nth-child(6){width:52px}.ikiz2>div:last-child .mt th:nth-child(3){width:58px}.ikp{display:flex;justify-content:space-between;gap:8px;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding:1px 0}.ikp span{opacity:.75}.ikp b{font-weight:700}.ikp.ok b{color:#6fdc8c}.ikp.no b{color:#ff8a8a}.ikara{width:min(420px,100%);margin:0 0 10px}main:has(.ikiz2){max-width:1700px}.ikiz2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}.ikiz2 h3{margin-top:6px}@media(max-width:900px){.ikiz2{grid-template-columns:minmax(0,1fr)}}.ekle input{width:340px;max-width:80vw}
+.ikor{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 16px}.ikiz2>div:first-child .mt th:nth-child(1){width:46px}.ikiz2>div:first-child .mt th:nth-child(2){width:34%}.ikiz2>div:first-child .mt th:nth-child(3){width:78px}.ikiz2>div:first-child .mt th:nth-child(4),.ikiz2>div:first-child .mt th:nth-child(5){width:52px}.ikiz2>div:last-child .mt th:nth-child(1){width:30%}.ikiz2>div:last-child .mt th:nth-child(2),.ikiz2>div:last-child .mt th:nth-child(5),.ikiz2>div:last-child .mt th:nth-child(6){width:52px}.ikiz2>div:last-child .mt th:nth-child(3){width:58px}.ikp{color:#fff;font-weight:600}.ikp.ok{color:#6fdc8c}.ikp.no{color:#ff8a8a}.ikara{width:min(420px,100%);margin:0 0 10px}main:has(.ikiz2){max-width:1700px}.ikiz2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}.ikiz2 h3{margin-top:6px}@media(max-width:900px){.ikiz2{grid-template-columns:minmax(0,1fr)}}.ekle input{width:340px;max-width:80vw}
 main:has(#ligler.secili){max-width:1700px}
 .ligduzen{display:flex;gap:14px;align-items:flex-start}.ligsol{flex:0 0 190px}.ligsag{flex:1;min-width:0}
 #ligsec{flex-direction:column;align-items:stretch;gap:4px;margin:0}#ligsec button{text-align:left;border-radius:8px;padding:7px 12px}
@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">09.12.2026 · Güncelleme 04:32 · 54 maç</div>
+<div class="alt">09.12.2026 · Güncelleme 04:39 · 54 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -485,9 +485,8 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
   function ikOrtak(hucre,liste,durum){
     var kap=el("div",null,"ikor");
     liste.forEach(function(b,i){
-      var q=ikPar(b),z=durum?durum[i]:-1,d=el("div",null,"ikp"+(z===1?" ok":z===0?" no":""));
-      if(q[0])d.appendChild(el("span",q[0]));
-      d.appendChild(el("b",q[1]));kap.appendChild(d)});
+      var z=durum?durum[i]:-1;
+      kap.appendChild(el("div",b,"ikp"+(z===1?" ok":z===0?" no":"")))});
     hucre.appendChild(kap)}
   function ikizCiz(d,k){
     k.appendChild(el("p","İkiz oranlar: kapanış oranları yaklaşık aynı (ortak oranların en az %70'i ±%3 içinde) olan maçlar. Gruplar "+kisa(d.k)+" tarihinde donduruldu; yeni bir maç, gruptaki en az bir maça %80, diğerlerine %70 benzerse o gruba uyar. Ortak sonuçlar = grup üyelerinin hepsinde aynı biten pazarlar. Not: önceki incelemede ikiz oranlar ek bilgi taşımadı.","not"));
