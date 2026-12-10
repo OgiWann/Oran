@@ -130,6 +130,7 @@ html.koyu .d{background:#2a2a28}html.koyu .d.bekliyor{background:#45380f;color:#
 #ptablo td i,html.koyu #ptablo td i{color:var(--soluk)}
 #ptablo td.y{box-shadow:inset 0 0 0 2px #8b6be0}html.koyu .h,.h{background:#2e2350;color:#e0d4ff}
 body{font-size:15px}td.lig{font-size:13px}
+@media(min-width:721px){.sabit,.maclar{table-layout:fixed}.maclar th:nth-child(1){width:13%}.maclar th:nth-child(2){width:20%}.maclar th:nth-child(3){width:8%}.maclar th:nth-child(4){width:26%}.maclar th:nth-child(5){width:26%}.maclar th:nth-child(6){width:7%}}
 #macgiz{align-items:center}#macgiz label{font-size:13px;cursor:pointer;white-space:nowrap}
 html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 .sonuc,html.koyu .sonuc{background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi)}
@@ -141,7 +142,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">09.12.2026 · Güncelleme 03:22 · 54 maç</div>
+<div class="alt">09.12.2026 · Güncelleme 03:26 · 54 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -416,7 +417,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     var gunler=[];ml.forEach(function(m){if(gunler.indexOf(m[0])<0)gunler.push(m[0])});
     if(!gunler.length){k.appendChild(el("p","Maç yok.","not"));return}
     var kayit=oku("oran_gun"),gun=kayit==="tum"||gunler.indexOf(kayit)>=0?kayit:gunler[gunler.length-1];
-    function yenile(){k.innerHTML="";gunluk(d,k,av)}
+    function yenile(){var y=window.scrollY;k.innerHTML="";gunluk(d,k,av);window.scrollTo(0,y)}
     function dugme(kutu,yazi,acik,tikla){var b=el("button",yazi,acik?"secili":"");b.type="button";b.onclick=tikla;kutu.appendChild(b)}
     var gs=$("gunsec");gs.innerHTML="";
     gunler.concat("tum").forEach(function(g){dugme(gs,g==="tum"?"Tüm günler":kisa(g),g===gun,function(){yaz("oran_gun",g);yenile()})});
@@ -438,6 +439,8 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     if(gun==="tum")liste.reverse();
     k.appendChild(el("p",liste.length+" maç"+(sec.length?" ("+sec.join(oku("oran_birlikte")==="1"?" + ":" veya ")+(sec.length>1&&oku("oran_birlikte")==="1"?" birlikte":"")+")":"")+(tutan?", tutan":"")+". Maça tıklarsan oranları açılır.","not"));
     var t=tabloKur([gun==="tum"?"Tarih":"Saat","Lig","Maç","İY","MS","Hipotezler"]);
+    var tb=t[0].querySelector("table");tb.className+=" sabit";
+    [9,16,22,6,6,41].forEach(function(w,i){tb.querySelectorAll("th")[i].style.width=w+"%"});
     liste.forEach(function(m){
       var r=el("tr");r.style.cursor="pointer";
       r.appendChild(el("td",gun==="tum"?kisa(m[0])+" "+m[1]:m[1]));r.appendChild(el("td",m[2],"lig"));r.appendChild(el("td",m[3],"mac"));
