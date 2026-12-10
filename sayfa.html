@@ -132,7 +132,7 @@ html.koyu .d{background:#2a2a28}html.koyu .d.bekliyor{background:#45380f;color:#
 body{font-size:15px}td.lig{font-size:13px}
 @media(min-width:721px){.sabit,.maclar{table-layout:fixed}.maclar th:nth-child(1){width:13%}.maclar th:nth-child(2){width:20%}.maclar th:nth-child(3){width:8%}.maclar th:nth-child(4){width:26%}.maclar th:nth-child(5){width:26%}.maclar th:nth-child(6){width:7%}}
 @media(min-width:721px){#ptablo{overflow-x:hidden;max-width:1100px;margin:0 auto}#ptablo table{width:100%;table-layout:fixed}#ptablo td{min-width:0;max-width:none}#ptablo thead th:first-child,#ptablo tbody th{width:130px;min-width:130px;max-width:130px}#ptablo thead th.ara,#ptablo td.ara{width:14px;min-width:0}}
-.ikara{width:min(420px,100%);margin:0 0 10px}.ekle input{width:340px;max-width:80vw}
+.ikara{width:min(420px,100%);margin:0 0 10px}main:has(.ikiz2){max-width:1700px}.ikiz2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}.ikiz2 h3{margin-top:6px}@media(max-width:900px){.ikiz2{grid-template-columns:minmax(0,1fr)}}.ekle input{width:340px;max-width:80vw}
 main:has(#ligler.secili){max-width:1700px}
 .ligduzen{display:flex;gap:14px;align-items:flex-start}.ligsol{flex:0 0 190px}.ligsag{flex:1;min-width:0}
 #ligsec{flex-direction:column;align-items:stretch;gap:4px;margin:0}#ligsec button{text-align:left;border-radius:8px;padding:7px 12px}
@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">09.12.2026 · Güncelleme 04:04 · 54 maç</div>
+<div class="alt">09.12.2026 · Güncelleme 04:07 · 54 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -166,7 +166,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <tr><td class="lig">Endonezya 1. Lig</td><td class="mac">Arema FC - Malut United</td><td class="dur"><span class="d bitti">bitti</span></td><td data-b="Şu an"><span class="h" >#3 (MS X)</span></td><td data-b="Kapanış"><span class="h no" >#3 (MS X) ✗</span></td><td class="skor" data-b="İY / MS">0-0 / 0-3</td></tr>
 <tr><td class="lig">Endonezya 1. Lig</td><td class="mac">Psim Yogyakarta - PSS Sleman</td><td class="dur"><span class="d bitti">bitti</span></td><td data-b="Şu an"><span class="h" >#3 (MS X)</span></td><td data-b="Kapanış"><span class="h no" >#3 (MS X) ✗</span></td><td class="skor" data-b="İY / MS">1-0 / 2-1</td></tr>
 <tr class="saat"><td colspan="6">12:00</td></tr>
-<tr><td class="lig">Japonya İmparatorluk Kupası</td><td class="mac">Gamba Osaka - Urawa Red</td><td class="dur"><span class="d kapandı">kapandı</span></td><td data-b="Şu an"><span class="h" >G2 (KG Var)</span></td><td data-b="Kapanış"><span class="h" >G2 (KG Var)</span></td><td class="skor" data-b="İY / MS"></td></tr>
+<tr><td class="lig">Japonya İmparatorluk Kupası</td><td class="mac">Gamba Osaka - Urawa Red</td><td class="dur"><span class="d bitti">bitti</span></td><td data-b="Şu an"><span class="h" >G2 (KG Var)</span></td><td data-b="Kapanış"><span class="h ok" >G2 (KG Var) ✓</span></td><td class="skor" data-b="İY / MS">1-1 / 1-1</td></tr>
 <tr class="saat"><td colspan="6">12:30</td></tr>
 <tr><td class="lig">Japonya İmparatorluk Kupası</td><td class="mac">FC Machida Zelvia - Tokyo Verdy</td><td class="dur"><span class="d bitti">bitti</span></td><td data-b="Şu an"><span class="h" >#7 (İY 1,5 Üst)</span></td><td data-b="Kapanış"><span class="h ok" >#7 (İY 1,5 Üst) ✓</span></td><td class="skor" data-b="İY / MS">1-1 / 3-2</td></tr>
 <tr class="saat"><td colspan="6">13:00</td></tr>
@@ -472,13 +472,14 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     k.appendChild(t[0]);
   }
   function ikizCiz(d,k){
-    k.appendChild(el("p","İkiz oranlar: kapanış oranları yaklaşık aynı (ortak oranların en az %70'i ±%3 içinde) olan maçlar. Gruplar "+kisa(d.k)+" tarihinde donduruldu; yeni bir maç, gruptaki en az bir maça %80, diğerlerine %70 benzerse o gruba uyar. Ortak sonuçlar = grup üyelerinin hepsinde aynı biten pazarlar (genel % = bu pazarın tüm maçlarda tutma oranı). Not: önceki incelemede ikiz oranlar ek bilgi taşımadı.","not"));
+    k.appendChild(el("p","İkiz oranlar: kapanış oranları yaklaşık aynı (ortak oranların en az %70'i ±%3 içinde) olan maçlar. Gruplar "+kisa(d.k)+" tarihinde donduruldu; yeni bir maç, gruptaki en az bir maça %80, diğerlerine %70 benzerse o gruba uyar. Ortak sonuçlar = grup üyelerinin hepsinde aynı biten pazarlar. Not: önceki incelemede ikiz oranlar ek bilgi taşımadı.","not"));
     var ara=el("input",null,"ikara");ara.type="search";ara.placeholder="Takım, maç veya grup ara (ör. Urawa, İ7)…";ara.autocomplete="off";
     k.appendChild(ara);
     var gad={};d.g.forEach(function(g){gad[g.id]=g});
     var tum=d.y.map(function(m){return {m:m,ya:1}}).concat(d.m.slice().reverse().map(function(m){return {m:m,ya:0}}));
-    k.appendChild(el("h3","Gruba uyan maçlar ("+tum.length+")"));
-    if(!tum.length)k.appendChild(el("p","Şu an gruba uyan yeni maç yok. Maçlar başlamaya yakın oranları oturdukça burada belirir.","not"));
+    var duzen=el("div",null,"ikiz2"),sol=el("div"),sag=el("div");duzen.appendChild(sol);duzen.appendChild(sag);k.appendChild(duzen);
+    sag.appendChild(el("h3","Gruba uyan maçlar ("+tum.length+")"));
+    if(!tum.length)sag.appendChild(el("p","Şu an gruba uyan yeni maç yok. Maçlar başlamaya yakın oranları oturdukça burada belirir.","not"));
     else{
       var t=tabloKur(["Saat","Maç","Grup","Uyum","Ortak sonuçlar","İY","MS"]);
       tum.forEach(function(x){
@@ -493,9 +494,9 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         var a=el("td",m[7],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
         var b2=el("td",m[8],"skor");b2.setAttribute("data-b","MS");r.appendChild(b2);
         t[1].appendChild(r)});
-      k.appendChild(t[0]);
+      sag.appendChild(t[0]);
     }
-    k.appendChild(el("h3","Gruplar ("+d.g.length+")"));
+    sol.appendChild(el("h3","Gruplar ("+d.g.length+")"));
     var t2=tabloKur(["Grup","Maç","İY","MS","Ortak sonuçlar"]);
     d.g.forEach(function(g){
       var n=g.uyeler.length,ilk=null;
@@ -510,10 +511,10 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         if(!i){
           var b=el("td");b.rowSpan=n;
           if(!g.beklenen.length)b.appendChild(el("small","ortak sonuç yok"));
-          g.beklenen.forEach(function(y){b.appendChild(el("div",y[0]+" (genel %"+y[1]+")"))});
+          g.beklenen.forEach(function(y){b.appendChild(el("div",y[0]))});
           r.appendChild(b)}
         t2[1].appendChild(r)})});
-    k.appendChild(t2[0]);
+    sol.appendChild(t2[0]);
     function duz(x){return x.toLocaleLowerCase("tr").replace(/ı/g,"i")}
     var yokk=el("p","Aramaya uyan maç ya da grup yok.","not");yokk.style.display="none";k.appendChild(yokk);
     ara.oninput=function(){
