@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">10.12.2026 · Güncelleme 21:01 · 55 maç</div>
+<div class="alt">10.12.2026 · Güncelleme 21:09 · 55 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -487,7 +487,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     var ara=el("input",null,"ikara");ara.type="search";ara.placeholder="Takım, maç veya grup ara (ör. Urawa, İ7)…";ara.autocomplete="off";
     k.appendChild(ara);
     var gad={};d.g.forEach(function(g){gad[g.id]=g});
-    var tum=d.y.map(function(m){return {m:m,ya:1}}).concat(d.m.slice().reverse().map(function(m){return {m:m,ya:0}}));
+    var tum=d.y.map(function(m){return {m:m,ya:m[10]?2:1}}).concat(d.m.slice().reverse().map(function(m){return {m:m,ya:0}}));
     var duzen=el("div",null,"ikiz2"),sol=el("div"),sag=el("div");duzen.appendChild(sol);duzen.appendChild(sag);k.appendChild(duzen);
     sag.appendChild(el("h3","Gruba uyan maçlar ("+tum.length+")"));
     if(!tum.length)sag.appendChild(el("p","Şu an gruba uyan yeni maç yok. Maçlar başlamaya yakın oranları oturdukça burada belirir.","not"));
@@ -500,7 +500,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         r.appendChild(el("td","%"+m[5]));
         var c=el("td");
         ikOrtak(c,g.beklenen.map(function(b){return b[0]}),m[9]);
-        c.appendChild(el("span",x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya?"bekliyor":"bitti")));r.appendChild(c);
+        c.appendChild(el("span",x.ya==2?"başladı · kapanış oranları":x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya==1?"bekliyor":"bitti")));r.appendChild(c);
         var a=el("td",m[7],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
         var b2=el("td",m[8],"skor");b2.setAttribute("data-b","MS");r.appendChild(b2);
         t[1].appendChild(r)});
@@ -516,7 +516,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         var n=m[4].length;
         m[4].forEach(function(z,i){
           var r=el("tr");r.setAttribute("data-g",m[3]);
-          if(!i){var mc=el("td",m[3],"mac");mc.rowSpan=n;var lg=el("small",kisa(m[0])+" "+m[1]+" · "+m[2]);lg.style.display="block";mc.appendChild(lg);r.appendChild(mc)}
+          if(!i){var mc=el("td",m[3],"mac");mc.rowSpan=n;var lg=el("small",kisa(m[0])+" "+m[1]+" · "+m[2]+(m[5]?" · başladı":""));lg.style.display="block";mc.appendChild(lg);r.appendChild(mc)}
           r.appendChild(el("td",z[0],"mac"));
           r.appendChild(el("td","%"+z[2]));
           r.appendChild(el("td",z[3]||"–","skor"));
