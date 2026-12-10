@@ -132,7 +132,7 @@ html.koyu .d{background:#2a2a28}html.koyu .d.bekliyor{background:#45380f;color:#
 body{font-size:15px}td.lig{font-size:13px}
 @media(min-width:721px){.sabit,.maclar{table-layout:fixed}.maclar th:nth-child(1){width:13%}.maclar th:nth-child(2){width:20%}.maclar th:nth-child(3){width:8%}.maclar th:nth-child(4){width:26%}.maclar th:nth-child(5){width:26%}.maclar th:nth-child(6){width:7%}}
 @media(min-width:721px){#ptablo{overflow-x:hidden;max-width:1100px;margin:0 auto}#ptablo table{width:100%;table-layout:fixed}#ptablo td{min-width:0;max-width:none}#ptablo thead th:first-child,#ptablo tbody th{width:130px;min-width:130px;max-width:130px}#ptablo thead th.ara,#ptablo td.ara{width:14px;min-width:0}}
-.ikara{width:min(420px,100%);margin:0 0 10px}main:has(.ikiz2){max-width:1700px}.ikiz2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}.ikiz2 h3{margin-top:6px}@media(max-width:900px){.ikiz2{grid-template-columns:minmax(0,1fr)}}.ekle input{width:340px;max-width:80vw}
+.ikgr{margin:0 0 5px}.ikgr small{display:inline-block;min-width:54px;opacity:.7}.ikc{margin:1px 3px 1px 0;display:inline-block}.ikara{width:min(420px,100%);margin:0 0 10px}main:has(.ikiz2){max-width:1700px}.ikiz2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}.ikiz2 h3{margin-top:6px}@media(max-width:900px){.ikiz2{grid-template-columns:minmax(0,1fr)}}.ekle input{width:340px;max-width:80vw}
 main:has(#ligler.secili){max-width:1700px}
 .ligduzen{display:flex;gap:14px;align-items:flex-start}.ligsol{flex:0 0 190px}.ligsag{flex:1;min-width:0}
 #ligsec{flex-direction:column;align-items:stretch;gap:4px;margin:0}#ligsec button{text-align:left;border-radius:8px;padding:7px 12px}
@@ -149,11 +149,11 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">09.12.2026 · Güncelleme 04:07 · 54 maç</div>
+<div class="alt">09.12.2026 · Güncelleme 04:11 · 54 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
-<nav><button type="button" data-s="maclar">Maçlar</button><button type="button" data-s="hipotezler">Hipotezler</button><button type="button" data-s="ligler">Ligler</button><button type="button" data-s="karsi">Karşılaştır</button><div class="kutular"><i>Tüm zamanlar %60+</i><span class="kutu"><b>#6</b> 37/59 <small>2,5 Üst</small></span><span class="kutu"><b>#6a</b> 25/34 <small>2,5 Üst</small></span><span class="kutu"><b>G2</b> 117/192 <small>KG Var</small></span><span class="kutu"><b>G2a</b> 89/141 <small>KG Var</small></span><span class="kutu"><b>G8</b> 38/59 <small>2,5 Üst</small></span></div></nav>
+<nav><button type="button" data-s="maclar">Maçlar</button><button type="button" data-s="hipotezler">Hipotezler</button><button type="button" data-s="ligler">Ligler</button><button type="button" data-s="karsi">Karşılaştır</button><div class="kutular"><i>Tüm zamanlar %60+</i><span class="kutu"><b>#6</b> 37/59 <small>2,5 Üst</small></span><span class="kutu"><b>#6a</b> 25/34 <small>2,5 Üst</small></span><span class="kutu"><b>G2</b> 118/193 <small>KG Var</small></span><span class="kutu"><b>G2a</b> 89/141 <small>KG Var</small></span><span class="kutu"><b>G8</b> 38/59 <small>2,5 Üst</small></span></div></nav>
 </header>
 <main>
 <section id="maclar" class="secili">
@@ -471,6 +471,25 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
       t[1].appendChild(r)});
     k.appendChild(t[0]);
   }
+  function ikKisa(ad){
+    var p=ad.split(" · "),m=p[0],x=p[1]||"",y="",ek;
+    if(m.indexOf("1. Yarı ")===0){y="İY";m=m.slice(8)}else if(m.indexOf("2. Yarı ")===0){y="2Y";m=m.slice(8)}
+    x=x.replace(/^(1\.Y|2\.Y|MS|ÇŞ) /,"").replace("-","");
+    if(m==="Maç Sonucu"||m==="Sonucu")ek=x;
+    else if(m==="Çifte Şans")ek="ÇŞ "+x;
+    else if(m==="Karşılıklı Gol")ek="KG "+x;
+    else if(m==="Tek/Çift")ek="T/Ç "+x;
+    else if(m==="En Çok Gol Olacak Yarı")ek="En çok gol "+x.replace(". ","");
+    else if(/Alt\/Üst/.test(m)){var c=m.replace("Gol Alt/Üst","").replace(/[() ]/g,"");ek=c+" "+x}
+    else ek=m+" "+x;
+    return {y:y,t:(y?y+" ":"")+ek.trim(),k:ek.trim()}}
+  function ikOrtak(hucre,liste){
+    var gr={"":[],"İY":[],"2Y":[]};
+    liste.forEach(function(b){var q=ikKisa(b);gr[q.y].push(q.k)});
+    [["","Maç"],["İY","İlk yarı"],["2Y","2. yarı"]].forEach(function(a){
+      if(!gr[a[0]].length)return;
+      var sat=el("div",null,"ikgr");sat.appendChild(el("small",a[1]));
+      gr[a[0]].forEach(function(t){sat.appendChild(el("span",t,"h ikc"))});hucre.appendChild(sat)})}
   function ikizCiz(d,k){
     k.appendChild(el("p","İkiz oranlar: kapanış oranları yaklaşık aynı (ortak oranların en az %70'i ±%3 içinde) olan maçlar. Gruplar "+kisa(d.k)+" tarihinde donduruldu; yeni bir maç, gruptaki en az bir maça %80, diğerlerine %70 benzerse o gruba uyar. Ortak sonuçlar = grup üyelerinin hepsinde aynı biten pazarlar. Not: önceki incelemede ikiz oranlar ek bilgi taşımadı.","not"));
     var ara=el("input",null,"ikara");ara.type="search";ara.placeholder="Takım, maç veya grup ara (ör. Urawa, İ7)…";ara.autocomplete="off";
@@ -489,7 +508,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         r.appendChild(el("td",m[4]));
         r.appendChild(el("td","%"+m[5]+" (en yakın %"+m[6]+")"));
         var c=el("td");
-        g.beklenen.forEach(function(b,i){var z=m[9][i];c.appendChild(el("span",b[0],"h"+(z===1?" ok":z===0?" no":"")));c.appendChild(document.createTextNode(" "))});
+        g.beklenen.forEach(function(b,i){var z=m[9][i];c.appendChild(el("span",ikKisa(b[0]).t,"h"+(z===1?" ok":z===0?" no":"")));c.appendChild(document.createTextNode(" "))});
         c.appendChild(el("span",x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya?"bekliyor":"bitti")));r.appendChild(c);
         var a=el("td",m[7],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
         var b2=el("td",m[8],"skor");b2.setAttribute("data-b","MS");r.appendChild(b2);
@@ -511,7 +530,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         if(!i){
           var b=el("td");b.rowSpan=n;
           if(!g.beklenen.length)b.appendChild(el("small","ortak sonuç yok"));
-          g.beklenen.forEach(function(y){b.appendChild(el("div",y[0]))});
+          ikOrtak(b,g.beklenen.map(function(y){return y[0]}));
           r.appendChild(b)}
         t2[1].appendChild(r)})});
     sol.appendChild(t2[0]);
