@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">09.12.2026 · Güncelleme 04:11 · 54 maç</div>
+<div class="alt">09.12.2026 · Güncelleme 04:14 · 54 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -475,8 +475,10 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     var p=ad.split(" · "),m=p[0],x=p[1]||"",y="",ek;
     if(m.indexOf("1. Yarı ")===0){y="İY";m=m.slice(8)}else if(m.indexOf("2. Yarı ")===0){y="2Y";m=m.slice(8)}
     x=x.replace(/^(1\.Y|2\.Y|MS|ÇŞ) /,"").replace("-","");
-    if(m==="Maç Sonucu"||m==="Sonucu")ek=x;
+    if(m==="Maç Sonucu")ek="MS "+x;
+    else if(m==="Sonucu")ek="Sonuç "+x;
     else if(m==="Çifte Şans")ek="ÇŞ "+x;
+    else if(m==="Skor")ek=x;
     else if(m==="Karşılıklı Gol")ek="KG "+x;
     else if(m==="Tek/Çift")ek="T/Ç "+x;
     else if(m==="En Çok Gol Olacak Yarı")ek="En çok gol "+x.replace(". ","");
@@ -508,7 +510,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         r.appendChild(el("td",m[4]));
         r.appendChild(el("td","%"+m[5]+" (en yakın %"+m[6]+")"));
         var c=el("td");
-        g.beklenen.forEach(function(b,i){var z=m[9][i];c.appendChild(el("span",ikKisa(b[0]).t,"h"+(z===1?" ok":z===0?" no":"")));c.appendChild(document.createTextNode(" "))});
+        g.beklenen.forEach(function(b,i){if(b[2])return;var z=m[9][i];c.appendChild(el("span",ikKisa(b[0]).t,"h"+(z===1?" ok":z===0?" no":"")));c.appendChild(document.createTextNode(" "))});
         c.appendChild(el("span",x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya?"bekliyor":"bitti")));r.appendChild(c);
         var a=el("td",m[7],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
         var b2=el("td",m[8],"skor");b2.setAttribute("data-b","MS");r.appendChild(b2);
