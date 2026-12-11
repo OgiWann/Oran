@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">11.12.2026 · Güncelleme 00:00 · 72 maç</div>
+<div class="alt">11.12.2026 · Güncelleme 00:09 · 72 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -531,7 +531,8 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         r.appendChild(el("td","%"+m[5]));
         var c=el("td");
         ikOrtak(c,g.beklenen.map(function(b){return b[0]}),m[9]);
-        c.appendChild(el("span",x.ya==3?"bitti · gruba eklenmedi":x.ya==2?"başladı · kapanış oranları":x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya==1?"bekliyor":"bitti")));r.appendChild(c);
+        var uyeMi=(gad[m[4]]||{uyeler:[]}).uyeler.some(function(u){return u[0]===m[3]});
+        c.appendChild(el("span",x.ya==3?(uyeMi?"bitti · gruba eklendi":"bitti · gruba eklenmedi"):x.ya==2?"başladı · kapanış oranları":x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya==1?"bekliyor":"bitti")));r.appendChild(c);
         var a=el("td",m[7],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
         var b2=el("td",m[8],"skor");b2.setAttribute("data-b","MS");r.appendChild(b2);
         t[1].appendChild(r)});
@@ -541,8 +542,8 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     sag.appendChild(el("h3","Gruba girmeyen ama benzer maçlar ("+tl.length+")"));
     if(!tl.length)sag.appendChild(el("p","Şu an gruba girmeyen, arşivdeki bir maça %80 ve üstü benzeyen maç yok.","not"));
     else{
-      sag.appendChild(el("p","Bu maçlar hiçbir gruba uymuyor; yalnızca arşivdeki maçlara (%80 ve üstü) benziyor. Oranlar şu anki oranlardır, kapanışta değişebilir.","not"));
-      var t3=tabloKur(["Maç","Benzer maç","Benzerlik","İY","MS","Grup"]);
+      sag.appendChild(el("p","Bu maçlar hiçbir gruba uymuyor; yalnızca arşivdeki maçlara (%80 ve üstü) benziyor. Beklenen = benzer maçların hepsinde aynı biten pazarlar (skorun aynısı beklenmez). Oranlar şu anki oranlardır, kapanışta değişebilir.","not"));
+      var t3=tabloKur(["Maç","Benzer maç","Benzerlik","İY","MS","Grup","Beklenen"]);
       tl.forEach(function(m){
         var n=m[4].length;
         m[4].forEach(function(z,i){
@@ -553,6 +554,9 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
           r.appendChild(el("td",z[3]||"–","skor"));
           r.appendChild(el("td",z[4]||"–","skor"));
           r.appendChild(el("td",z[5]||"–"));
+          if(!i){var bk=el("td");bk.rowSpan=n;var bl=m[6]||[];
+            if(!bl.length)bk.appendChild(el("small","ortak sonuç yok"));else ikOrtak(bk,bl,null);
+            bk.appendChild(el("small",n>1?"benzerlerin hepsinde aynı biten":"benzer maçta biten (tek maç, zayıf)","d bekliyor"));r.appendChild(bk)}
           t3[1].appendChild(r)})});
       sag.appendChild(t3[0]);
     }
