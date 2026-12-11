@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">11.12.2026 · Güncelleme 00:56 · 72 maç</div>
+<div class="alt">11.12.2026 · Güncelleme 00:57 · 72 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -525,6 +525,27 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     var SK=[["g","Gruplar ("+d.g.length+")",sol],["u","Gruba uyan maçlar ("+tum.length+")",sag],["t","Tek ikizi olanlar ("+(d.t||[]).length+")",tek]];
     function sekGoster(a){SK.forEach(function(x){x[2].style.display=x[0]===a?"":"none";x[3].className=x[0]===a?"secili":""});try{yaz("oran_ikizsek",a)}catch(e){}}
     SK.forEach(function(x){var b=el("button",x[1]);b.type="button";b.onclick=function(){sekGoster(x[0])};sek.appendChild(b);x.push(b)});
+    /* 12.12: solda maçlar, sağda tıklanan maçın grubu */
+    var uDuz=el("div",null,"ikiz2"),uSol=el("div"),uSag=el("div");uDuz.appendChild(uSol);uDuz.appendChild(uSag);sag.appendChild(uDuz);
+    uSag.style.position="sticky";uSag.style.top="8px";
+    function grupDetay(m,satir){
+      uSol.querySelectorAll("tbody tr").forEach(function(r){r.style.outline=""});
+      if(satir)satir.style.outline="2px solid var(--vurgu)";
+      uSag.innerHTML="";var g=gad[m[4]];
+      if(!g){uSag.appendChild(el("p","Grup bulunamadı.","not"));return}
+      uSag.appendChild(el("h3",g.id+" · "+m[3]+" bu gruba %"+m[5]+" uyuyor"));
+      var tg=tabloKur(["Gruptaki maç","En yakın ikizine","İY","MS"]);
+      g.uyeler.forEach(function(u){
+        var r=el("tr");r.appendChild(el("td",u[0],"mac"));r.appendChild(el("td","%"+u[3]));
+        r.appendChild(el("td",u[1]||"–","skor"));r.appendChild(el("td",u[2]||"–","skor"));
+        if(u[0]===m[3])r.style.fontWeight="700";
+        tg[1].appendChild(r)});
+      uSag.appendChild(tg[0]);
+      uSag.appendChild(el("h3","Grubun ortak sonuçları"));
+      var c=el("div");
+      if(!g.beklenen.length)c.appendChild(el("small","ortak sonuç yok"));
+      ikOrtak(c,g.beklenen.map(function(b){return b[0]}),m[9]);uSag.appendChild(c)}
+    sag=uSol;
     sag.appendChild(el("h3","Gruba uyan maçlar ("+tum.length+")"));
     if(!tum.length)sag.appendChild(el("p","Şu an gruba uyan maç yok. Biten maçlar Gruplar sekmesindeki gruplara eklenir.","not"));
     else{
@@ -540,8 +561,10 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         c.appendChild(el("span",x.ya==3?(uyeMi?"bitti · gruba eklendi":"bitti · gruba eklenmedi"):x.ya==2?"başladı · kapanış oranları":x.ya?"şu an (kesin değil)":"kapanış","d "+(x.ya==1?"bekliyor":"bitti")));r.appendChild(c);
         var a=el("td",m[7],"skor");a.setAttribute("data-b","İY");r.appendChild(a);
         var b2=el("td",m[8],"skor");b2.setAttribute("data-b","MS");r.appendChild(b2);
+        r.style.cursor="pointer";r.title="Grubun maçlarını göster";r.onclick=function(){grupDetay(m,r)};
         t[1].appendChild(r)});
       sag.appendChild(t[0]);
+      uSag.appendChild(el("p","Bir maça tıkla, uyduğu grubun maçları burada görünsün.","not"));
     }
     var tl=d.t||[];
     tek.appendChild(el("h3","Gruba girmeyen ama benzer maçlar ("+tl.length+")"));
