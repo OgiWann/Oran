@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">14.12.2026 · Güncelleme 22:47 · 35 maç</div>
+<div class="alt">14.12.2026 · Güncelleme 22:48 · 35 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -260,6 +260,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
   }
   function el(tur,metin,sinif){var e=document.createElement(tur);if(metin!=null)e.textContent=metin;if(sinif)e.className=sinif;return e}
   function kisa(g){return g.slice(8,10)+"."+g.slice(5,7)}
+  function macTd(ad,gun){var t=el("td",ad,"mac");if(gun){var s=el("small",kisa(gun)+"."+gun.slice(0,4));s.style.display="block";s.style.opacity=".7";t.appendChild(s)}return t}
   function cip(t){var s=t.slice(-1);return el("span",t.slice(0,-1)+(s==="+"?" ✓":s==="-"?" ✗":""),"h"+(s==="+"?" ok":s==="-"?" no":""))}
   function kimlik(m){return m[0]+"|"+m[3]+"|"+m[2]}
   function sade(s){return s.toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ç/g,"c").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ü/g,"u")}
@@ -490,7 +491,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
       uSag.appendChild(el("h3",g.id+" · "+m[3]+" bu gruba %"+m[5]+" uyuyor"));
       var tg=tabloKur(["Gruptaki maç","En yakın ikizine","İY","MS"]);
       g.uyeler.forEach(function(u){
-        var r=el("tr");r.appendChild(el("td",u[0],"mac"));r.appendChild(el("td","%"+u[3]));
+        var r=el("tr");r.appendChild(macTd(u[0],u[4]));r.appendChild(el("td","%"+u[3]));
         r.appendChild(el("td",u[1]||"–","skor"));r.appendChild(el("td",u[2]||"–","skor"));
         if(u[0]===m[3])r.style.fontWeight="700";
         tg[1].appendChild(r)});
@@ -531,7 +532,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         m[4].forEach(function(z,i){
           var r=el("tr");r.setAttribute("data-g",m[3]);
           if(!i){var mc=el("td",m[3],"mac");mc.rowSpan=n;var lg=el("small",kisa(m[0])+" "+m[1]+" · "+m[2]+(m[5]?" · başladı":""));lg.style.display="block";mc.appendChild(lg);r.appendChild(mc)}
-          r.appendChild(el("td",z[0],"mac"));
+          r.appendChild(macTd(z[0],z[1]));
           r.appendChild(el("td","%"+z[2]));
           r.appendChild(el("td",z[3]||"–","skor"));
           r.appendChild(el("td",z[4]||"–","skor"));
@@ -551,7 +552,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
         if(!i){
           r.appendChild(el("td",g.id)).rowSpan=n;
           ilk=r}
-        r.appendChild(el("td",x[0],"mac"));
+        r.appendChild(macTd(x[0],x[4]));
         r.appendChild(el("td","%"+x[3]));
         r.appendChild(el("td",x[1]||"–","skor"));
         r.appendChild(el("td",x[2]||"–","skor"));
