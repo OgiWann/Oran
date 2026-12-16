@@ -149,7 +149,7 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
 <header>
 <div class="ust"><div>
 <h1>Diğer Ligler – günün maçları</h1>
-<div class="alt">16.12.2026 · Güncelleme 01:00 · 42 maç</div>
+<div class="alt">16.12.2026 · Güncelleme 01:01 · 42 maç</div>
 </div>
 <div class="araclar"><input id="ara" type="search" placeholder="Maç, takım veya lig ara…" autocomplete="off"><div class="sonuc" id="arasonuc"></div></div>
 </div>
@@ -378,8 +378,8 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     });
     t.appendChild(govde);kutu.innerHTML="";kutu.appendChild(t);
   }
-  var SIRA=["#1","#3","#4","#5","#6","#7","G1","G2","G6","G7","G2a","#6a","G8","G9","İkiz"];
-  var SEKMELER=[["ana","Ana tablo"],["av","Avrupa maçları"],["dis","Avrupa dışı maçları"],["dokum","Avrupa lig dökümü"],["ikiz","İkiz oranlar"]];
+  var SIRA=["#1","#3","#4","#5","#6","#7","#8","G1","G2","G6","G7","G2a","#6a","#8a","G8","G9","İkiz"];
+  var SEKMELER=[["ana","Ana tablo"],["av","Avrupa maçları"],["dis","Avrupa dışı maçları"],["dokum","Avrupa lig dökümü"],["ikiz","İkiz oranlar"],["p8","#8 profili"]];
   function altSec(ad){
     alt=ad;yaz("oran_hipalt",ad);
     var ks=$("hipsec");ks.innerHTML="";
@@ -388,6 +388,10 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     $("gunsec").innerHTML="";var k=$("hipek");k.innerHTML="";
     if(ad==="ana")return;
     k.appendChild(el("p","Yükleniyor…","not"));
+    if(ad==="p8"){yukle("p8",function(d){
+      if(alt!==ad)return;k.innerHTML="";
+      if(!d){k.appendChild(el("p","Veri henüz yüklenmedi, birkaç dakika sonra tekrar dene.","not"));return}
+      p8Ciz(d,k)});return}
     if(ad==="ikiz"){yukle("ikiz",function(d){
       if(alt!==ad)return;k.innerHTML="";
       if(!d){k.appendChild(el("p","Veri henüz yüklenmedi, birkaç dakika sonra tekrar dene.","not"));return}
@@ -452,11 +456,11 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
     d.mac.forEach(function(m){if(m[6]!==1)return;m[7].forEach(function(x){
       var s=x.slice(-1),h=x.slice(0,-1);if(s==="?")return;
       var l=lig[m[2]]||(lig[m[2]]={});var c=l[h]||(l[h]=[0,0]);c[1]++;if(s==="+")c[0]++})});
-    k.appendChild(el("p","Tuttu / tetik. Toplam sütunu G2a ve #6a'yı saymaz.","not"));
+    k.appendChild(el("p","Tuttu / tetik. Toplam sütunu G2a, #6a ve #8a'yı saymaz.","not"));
     var S2=SIRA.filter(function(h){return h!=="İkiz"});
     var t=tabloKur(["Lig","Toplam"].concat(S2));
     Object.keys(lig).sort(function(a,b){return a.localeCompare(b,"tr")}).forEach(function(ad){
-      var l=lig[ad],tu=0,te=0;Object.keys(l).forEach(function(h){if(h!=="G2a"&&h!=="#6a"){tu+=l[h][0];te+=l[h][1]}});
+      var l=lig[ad],tu=0,te=0;Object.keys(l).forEach(function(h){if(h!=="G2a"&&h!=="#6a"&&h!=="#8a"){tu+=l[h][0];te+=l[h][1]}});
       var r=el("tr");r.appendChild(el("td",ad,"mac"));
       [["Toplam",[tu,te]]].concat(S2.map(function(h){return [h,l[h]]})).forEach(function(c){
         var td=el("td",c[1]?c[1][0]+"/"+c[1][1]:"");td.setAttribute("data-b",c[0]);r.appendChild(td)});
@@ -480,6 +484,34 @@ html.koyu #ptablo td.g{background:#173c28;color:#8fe3b0}
       var z=durum?durum[i]:-1;
       kap.appendChild(el("div",b,"ikp"+(z===1?" ok":z===0?" no":"")))});
     hucre.appendChild(kap)}
+  function p8Ciz(d,k){
+    function yz(x){return x==null?"–":Math.round(x*100)+"%"}
+    function oz(o){return o&&o[1]?o[0]+"/"+o[1]+" ("+yz(o[0]/o[1])+")":"–"}
+    function gt(o){return o&&o[3]!=null?(o[3]>=0?"+":"")+Math.round(o[3]*100)+"%":"–"}
+    function sy(v){return v==null?"":String(v.toFixed(2)).replace(".",",")}
+    k.appendChild(el("p","Kural: "+d.kural,"not"));
+    var o=d.ozet,t=tabloKur(["","3,5 Üst tuttu","Ort. oran","Getiri","4-5 Gol tuttu","Ort. oran","Getiri"]);
+    [["#8",o.p8_35,o.p8_45],["#8a (1.Y X ≥ 2,65)",o.p8a_35,o.p8a_45],["#8 ama #8a değil",o.p8b_35,o.p8b_45]].forEach(function(x){
+      var r=el("tr");r.appendChild(el("td",x[0],"mac"));
+      [oz(x[1]),sy(x[1]&&x[1][2]),gt(x[1]),oz(x[2]),sy(x[2]&&x[2][2]),gt(x[2])].forEach(function(v){r.appendChild(el("td",v))});t[1].appendChild(r)});
+    k.appendChild(t[0]);
+    k.appendChild(el("h3","Kaybedenler ile kazananların farkı (3,5 Üst'e göre: "+d.nkay+" kaybeden, "+d.nkaz+" kazanan)"));
+    k.appendChild(el("p","Her yeni sonuçla yeniden hesaplanır. Fark ne kadar belirginse o kadar üstte. Örtüşme: kazananların ne kadarı kaybedenlerin oran aralığına düşüyor (düşük = iyi ayırıyor). Çok sayıda oran karşılaştırıldığı için tek başına kesin sayılmaz.","not"));
+    if(!d.f.length){k.appendChild(el("p","Karşılaştırma için en az 5 kaybeden ve 8 kazanan gerekiyor.","not"))}
+    else{var f=tabloKur(["Oran","Kaybeden ort.","Kazanan ort.","Kaybeden aralığı","Kazanan aralığı","Örtüşme","En iyi eşik"]);
+      d.f.forEach(function(x){var r=el("tr");r.appendChild(el("td",x[0],"mac"));
+        var e=x[10]?"≥ "+sy(x[10][0])+": "+x[10][1]+"/"+x[10][2]+" · altı: "+x[10][3]+"/"+x[10][4]:"–";
+        [sy(x[2]),sy(x[3]),sy(x[4])+"–"+sy(x[5]),sy(x[6])+"–"+sy(x[7]),yz(x[8]),e].forEach(function(v){r.appendChild(el("td",v))});f[1].appendChild(r)});
+      k.appendChild(f[0])}
+    k.appendChild(el("h3","#8'e uyan maçlar ("+d.m.length+")"));
+    var m=tabloKur(["Tarih","Lig","Maç","İY","MS","2,5 Ü","Tek/Çift","1.Y / 2.Y","1.Y X","3,5 Ü","3,5 Üst","4-5 Gol"]);
+    function isr(v){return v==null?"bekliyor":v?"✓":"✗"}
+    d.m.forEach(function(x){var r=el("tr");if(x[17])r.className="p8a";
+      [kisa(x[0])+" "+x[1],x[2],x[3]+(x[17]?" (8a)":""),x[4],x[5],sy(x[6]),sy(x[7])+" / "+sy(x[8]),sy(x[9])+" / "+sy(x[10]),sy(x[11]),sy(x[13]),isr(x[15]),isr(x[16])].forEach(function(v,i){
+        var td=el("td",v,i===1?"lig":i===2?"mac":null);if(i>=10&&v!=="bekliyor")td.className=v==="✓"?"ok":"no";r.appendChild(td)});
+      r.style.cursor="pointer";r.onclick=function(){ekle(x[0]+"|"+x[3]+"|"+x[2])};m[1].appendChild(r)});
+    k.appendChild(m[0]);
+  }
   function ikizCiz(d,k){
     k.appendChild(el("p","İkiz oranlar: kapanış oranları yaklaşık aynı (ortak oranların en az %70'i ±%3 içinde) olan maçlar. Gruplar "+kisa(d.k)+" tarihinde donduruldu; yeni bir maç, gruptaki en az bir maça %80, diğerlerine %70 benzerse o gruba uyar. Ortak sonuçlar = grup üyelerinin hepsinde aynı biten pazarlar. Not: önceki incelemede ikiz oranlar ek bilgi taşımadı.","not"));
     var ara=el("input",null,"ikara");ara.type="search";ara.placeholder="Takım, maç veya grup ara (ör. Urawa, İ7)…";ara.autocomplete="off";
